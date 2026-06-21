@@ -1,0 +1,165 @@
+import { isEnvBrowser } from "@utils/misc";
+
+if (import.meta.env.DEV && isEnvBrowser()) {
+  const THEME_URL = "https://atmusbr.github.io/theme.json";
+  const BACKGROUND_URL = "https://atmusbr.github.io/background.jpg";
+  const FAVICON_URL = "https://atmusbr.github.io/favicon.png";
+
+  // 1) Resource name stub
+  if (typeof window.GetParentResourceName !== "function") {
+    window.GetParentResourceName = () => "hud";
+  }
+
+  // 2) Patch fetch — intercepta chamadas NUI
+  const realFetch = window.fetch.bind(window);
+  let themeCache = null;
+
+  const getTheme = async () => {
+    if (themeCache) return themeCache;
+    try {
+      const res = await realFetch(THEME_URL);
+      themeCache = await res.json();
+    } catch (err) {
+      console.warn("[mock] falha ao buscar theme.json, usando defaults", err);
+      themeCache = {};
+    }
+    return themeCache;
+  };
+
+  const callbacks = {
+    Theme: () => getTheme(),
+  };
+
+  window.fetch = async (input, init) => {
+    const url = typeof input === "string" ? input : input?.url ?? "";
+    const match = /^https?:\/\/(?:hud|vrp|nui-fallback)\/(.+)$/.exec(url);
+    if (!match) return realFetch(input, init);
+
+    const method = match[1];
+    let body = {};
+    try {
+      if (init?.body) body = JSON.parse(init.body);
+    } catch { /* corpo não-JSON */ }
+
+    const handler = callbacks[method];
+    const data = handler ? await handler(body) : {};
+    return new Response(JSON.stringify(data ?? {}), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  };
+
+  // 3) Favicon + fundo de cena
+  const applyAssets = () => {
+    let icon = document.querySelector("link[rel~='icon']");
+    if (!icon) {
+      icon = document.createElement("link");
+      icon.rel = "icon";
+      document.head.appendChild(icon);
+    }
+    icon.href = FAVICON_URL;
+
+    const s = document.body.style;
+    s.backgroundImage = `url("${BACKGROUND_URL}")`;
+    s.backgroundSize = "cover";
+    s.backgroundPosition = "center";
+    s.backgroundRepeat = "no-repeat";
+  };
+  if (document.body) applyAssets();
+  else document.addEventListener("DOMContentLoaded", applyAssets);
+
+  // 4) Helpers de teste
+  const send = (Action, Payload) => window.postMessage({ Action, Payload }, "*");
+
+  window.nui = {
+    send,
+    body: (v = true) => send("Body", v),
+    health: (v) => send("Health", v),
+    armor: (v) => send("Armour", v),
+    hunger: (v) => send("Hunger", v),
+    thirst: (v) => send("Thirst", v),
+    oxygen: (v) => send("Oxygen", typeof v === "number" ? v : null),
+    stress: (v) => send("Stress", v),
+    luck: (v) => send("Luck", v),
+    dexterity: (v) => send("Dexterity", v),
+    repose: (h, m) => send("Repose", [h, m]),
+    road: (v) => send("Road", v),
+    crossing: (v) => send("Crossing", v),
+    clock: (h, m) => send("Clock", [h, m]),
+    wanted: (stars, max = 6) => send("Wanted", [stars, max]),
+    passport: (id) => send("Passport", id),
+    safezone: (v) => send("Safezone", v),
+    players: (v) => send("Players", v),
+    voip: (dist) => send("Voip", dist),
+    voice: (v) => send("Voice", v),
+    vehicle: (v) => send("Vehicle", v),
+    speed: (v) => send("Speed", v),
+    fuel: (v) => send("Fuel", v),
+    gear: (v) => send("Gear", v),
+    rpm: (v) => send("Rpm", v),
+    nitro: (v) => send("Nitro", v),
+    engine: (v) => send("EngineHealth", v),
+    locked: (v) => send("Locked", v ? 2 : 1),
+    seatbelt: (v) => send("Seatbelt", v),
+    gemstone: (v) => send("Gemstone", v),
+    frequency: (v) => send("Frequency", v),
+    radio: (source, name) => send("Radio", { Source: source, Name: name }),
+    radioRemove: (source) => send("Radio", { Source: source }),
+    map: (v) => send("Map", v),
+    menu: (v = true) => send("Menu", v),
+    voiceState: (v) => send("VoiceState", v),
+    killfeed: (killer, victim) => send("Killfeed", { Killer: killer, Victim: victim }),
+    experience: (v) => send("Experience", v),
+    battlepass: (v) => send("Battlepass", v),
+    progress: (text, duration, item = "") => send("Progress", { Text: text, Duration: duration, Item: item }),
+    coupon: (code, desc, expiresAt) => send("Coupon", { Code: code, Description: desc, ExpiresAt: expiresAt }),
+    couponHide: () => send("Coupon", null),
+    domination: (max, data) => send("Domination", { Max: max, Data: data }),
+    dominationHide: () => send("Domination", null),
+    video: (code) => send("Video", code),
+    videoHide: () => send("Video", null),
+    weapons: (name, current, stored) => send("Weapons", { Name: name, Current: current, Stored: stored }),
+    weaponsHide: () => send("Weapons", null),
+  };
+
+  const seed = () => {
+    send("Body", true);
+    send("VoiceState", false);
+    send("Health", 85);
+    send("Armour", 60);
+    send("Hunger", 75);
+    send("Thirst", 50);
+    send("Stress", 15);
+    send("Luck", 40);
+    send("Dexterity", 70);
+    send("Repose", [6, 30]);
+    send("Road", "Rua Principal");
+    send("Crossing", "Av. Central");
+    send("Clock", [14, 25]);
+    send("Wanted", [0, 6]);
+    send("Passport", 1234);
+    send("Players", 64);
+    send("Voip", "normal");
+    send("Gemstone", 5);
+
+    console.log(
+      [
+        "%c[mock] HUD — helpers (window.nui):",
+        "  nui.health(100) / nui.armor(50) / nui.hunger(80) / nui.thirst(60)",
+        "  nui.vehicle(true) → ativa painel; nui.speed(80) / nui.fuel(70) / nui.gear(3) / nui.rpm(0.5)",
+        "  nui.seatbelt(false) → alarme de cinto",
+        "  nui.killfeed('Killer', 'Victim')",
+        "  nui.progress('Carregando...', 5000)",
+        "  nui.coupon('PROMO10', 'Desconto 10%', '2026-12-31')",
+        "  nui.menu(true) → abre menu",
+        "  nui.experience(500) / nui.battlepass(1)",
+        "  nui.weapons('Pistol', 15, 45)",
+        "  nui.domination(100, { 'Grupo A': 75 })",
+        "  nui.send('AnyAction', payload) → evento customizado",
+      ].join("\n"),
+      "font-weight:bold",
+    );
+  };
+
+  setTimeout(seed, 50);
+}
