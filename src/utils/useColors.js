@@ -1,4 +1,4 @@
-export function hexToRgb(hex) {
+function hexToRgb(hex) {
   hex = hex.replace("#", "");
   if (hex.length === 3)
     hex = hex
@@ -12,7 +12,7 @@ export function hexToRgb(hex) {
   return { r: parseInt(r, 16), g: parseInt(g, 16), b: parseInt(b, 16) };
 }
 
-export function rgbToHsl(r, g, b) {
+function rgbToHsl(r, g, b) {
   r /= 255;
   g /= 255;
   b /= 255;
@@ -32,12 +32,14 @@ export function rgbToHsl(r, g, b) {
   const l = (max + min) / 2;
   return {
     h,
-    s: +(100 * (delta === 0 ? 0 : delta / (1 - Math.abs(2 * l - 1)))).toFixed(1),
+    s: +(100 * (delta === 0 ? 0 : delta / (1 - Math.abs(2 * l - 1)))).toFixed(
+      1,
+    ),
     l: +(100 * l).toFixed(1),
   };
 }
 
-export function hslToRgb(h, s, l) {
+function hslToRgb(h, s, l) {
   s /= 100;
   l /= 100;
   const c = (1 - Math.abs(2 * l - 1)) * s;
@@ -65,12 +67,15 @@ export function hslToRgb(h, s, l) {
   };
 }
 
-export function darkenColor(r, g, b, percent) {
+function darkenColor(r, g, b, percent) {
   const factor = 1 - percent / 100;
-  const darken = (value) => Math.max(0, Math.min(255, Math.floor(value * factor)));
+  const darken = (value) =>
+    Math.max(0, Math.min(255, Math.floor(value * factor)));
   return { r: darken(r), g: darken(g), b: darken(b) };
 }
 
-export function luminance(r, g, b) {
+function luminance(r, g, b) {
   return (299 * r + 587 * g + 114 * b) / 1000;
 }
+
+export default { hexToRgb, rgbToHsl, hslToRgb, darkenColor, luminance };

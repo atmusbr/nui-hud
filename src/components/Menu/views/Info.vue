@@ -30,7 +30,9 @@ const iconMap = {
 
 const icon = (name) =>
   iconMap[name][
-    ["fill", "line"].includes(settings.modes.icon) ? settings.modes.icon : "fill"
+    ["fill", "line"].includes(settings.modes.icon)
+      ? settings.modes.icon
+      : "fill"
   ];
 
 const select = (style) => {

@@ -27,7 +27,9 @@ const vehicle = {
     <h2 class="text-2xl font-bold">Velocímetro</h2>
     <p class="text-white/50">Selecione o estilo do velocímetro</p>
     <div class="mt-4 flex-1 overflow-hidden effect-at-middle relative">
-      <div class="-rotate-3 h-full flex flex-col items-center justify-center gap-4">
+      <div
+        class="-rotate-3 h-full flex flex-col items-center justify-center gap-4"
+      >
         <div class="relative w-full flex items-center gap-4 animate-vehicle">
           <div class="flex items-center gap-4">
             <div class="flex flex-col items-end gap-6">

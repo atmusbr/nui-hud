@@ -20,9 +20,18 @@ export const useInfoStore = defineStore("info", () => {
   const gemstone = ref(0);
   const wanted = ref([0, 0]);
   const safezone = ref(false);
-  const weapon = ref({ display: false, name: "", ammo: { current: 0, stored: 0 } });
+  const weapon = ref({
+    display: false,
+    name: "",
+    ammo: { current: 0, stored: 0 },
+  });
   const location = ref({ top: "", bottom: "" });
-  const coupon = ref({ display: false, name: "", description: "", expiresAt: "" });
+  const coupon = ref({
+    display: false,
+    name: "",
+    description: "",
+    expiresAt: "",
+  });
 
   const hideCoupon = () => {
     coupon.value.display = false;
@@ -30,7 +39,10 @@ export const useInfoStore = defineStore("info", () => {
 
   const wantedLevel = computed(() =>
     wanted.value.length > 0 && wanted.value[0] > 0
-      ? Math.min(Math.max((wanted.value[0] / wanted.value[1]) * 100 * 0.05, 0), 100)
+      ? Math.min(
+          Math.max((wanted.value[0] / wanted.value[1]) * 100 * 0.05, 0),
+          100,
+        )
       : 0,
   );
   const luckPercentage = computed(() =>

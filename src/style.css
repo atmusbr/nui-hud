@@ -3,133 +3,133 @@
 @tailwind utilities;
 
 :root {
-    font-size: 1rem;
-    --main: 88 101 242;
-    --mainText: 255 255 255;
-    --from: 2 3 18;
-    --to: 3 5 31;
-    --hud-nitro: 246 157 42;
-    --hud-rpm: 255 255 255;
-    --hud-fuel: 249 76 84;
-    --hud-engine: 255 76 85;
-    --hud-health: 118 185 132;
-    --hud-armor: 166 111 237;
-    --hud-hunger: 244 178 102;
-    --hud-thirst: 127 200 248;
-    --hud-oxygen: 63 152 248;
-    --hud-stress: 226 135 201;
-    --hud-luck: 241 138 124;
-    --hud-dexterity: 228 231 110;
-    --hud-repose: 127 204 199;
-    --hud-pointer: 239 68 68;
-    --hud-progress-background: 255 255 255;
-    --hud-progress-circle: 88 101 242;
-    --hud-progress-letter: 255 255 255;
-    --hud-experience: 88 101 242;
+  font-size: 1rem;
+  --main: 88 101 242;
+  --mainText: 255 255 255;
+  --from: 2 3 18;
+  --to: 3 5 31;
+  --hud-nitro: 246 157 42;
+  --hud-rpm: 255 255 255;
+  --hud-fuel: 249 76 84;
+  --hud-engine: 255 76 85;
+  --hud-health: 118 185 132;
+  --hud-armor: 166 111 237;
+  --hud-hunger: 244 178 102;
+  --hud-thirst: 127 200 248;
+  --hud-oxygen: 63 152 248;
+  --hud-stress: 226 135 201;
+  --hud-luck: 241 138 124;
+  --hud-dexterity: 228 231 110;
+  --hud-repose: 127 204 199;
+  --hud-pointer: 239 68 68;
+  --hud-progress-background: 255 255 255;
+  --hud-progress-circle: 88 101 242;
+  --hud-progress-letter: 255 255 255;
+  --hud-experience: 88 101 242;
 }
 
 @media screen and (max-width: 800px), screen and (max-height: 600px) {
-    :root {
-        font-size: 0.3rem;
-    }
+  :root {
+    font-size: 0.3rem;
+  }
 }
 @media screen and (min-width: 800px) and (min-height: 600px) {
-    :root {
-        font-size: 0.425rem;
-    }
+  :root {
+    font-size: 0.425rem;
+  }
 }
 @media screen and (min-width: 1000px) and (min-height: 700px) {
-    :root {
-        font-size: 0.55rem;
-    }
+  :root {
+    font-size: 0.55rem;
+  }
 }
 @media screen and (min-width: 1100px) and (min-height: 700px) {
-    :root {
-        font-size: 0.6rem;
-    }
+  :root {
+    font-size: 0.6rem;
+  }
 }
 @media screen and (min-width: 1300px) and (min-height: 700px) {
-    :root {
-        font-size: 0.7rem;
-    }
+  :root {
+    font-size: 0.7rem;
+  }
 }
 @media screen and (min-width: 1400px) and (min-height: 700px) {
-    :root {
-        font-size: 0.75rem;
-    }
+  :root {
+    font-size: 0.75rem;
+  }
 }
 @media screen and (min-width: 1600px) and (min-height: 800px) {
-    :root {
-        font-size: 0.8rem;
-    }
+  :root {
+    font-size: 0.8rem;
+  }
 }
 @media screen and (min-width: 1750px) and (min-height: 900px) {
-    :root {
-        font-size: 0.9rem;
-    }
+  :root {
+    font-size: 0.9rem;
+  }
 }
 @media screen and (min-width: 1850px) and (min-height: 1000px) {
-    :root {
-        font-size: 1rem;
-    }
+  :root {
+    font-size: 1rem;
+  }
 }
 
 * {
-    user-select: none;
-    letter-spacing: 0.025em;
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    --tw-ring-inset: inset;
+  user-select: none;
+  letter-spacing: 0.025em;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  --tw-ring-inset: inset;
 }
 
 * img {
-    pointer-events: none;
+  pointer-events: none;
 }
 
 * input {
-    user-select: text;
+  user-select: text;
 }
 
 html,
 body,
 #app {
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
 }
 
 body {
-    font-weight: 300;
-    --tw-text-opacity: 1;
-    color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  font-weight: 300;
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
 
 .scrollbar-custom-grayscale::-webkit-scrollbar,
 .scrollbar-custom::-webkit-scrollbar {
-    margin-right: 1rem;
-    height: 0.25rem;
-    width: 0.25rem;
+  margin-right: 1rem;
+  height: 0.25rem;
+  width: 0.25rem;
 }
 .scrollbar-custom-grayscale::-webkit-scrollbar-track,
 .scrollbar-custom::-webkit-scrollbar-track {
-    border-radius: 9999px;
-    background-color: rgb(255 255 255 / 0.08);
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 0.08);
 }
 .scrollbar-custom::-webkit-scrollbar-thumb {
-    border-radius: 9999px;
-    background-color: rgb(var(--main));
+  border-radius: 9999px;
+  background-color: rgb(var(--main));
 }
 .scrollbar-custom-grayscale::-webkit-scrollbar-thumb {
-    border-radius: 9999px;
-    --tw-bg-opacity: 1;
-    background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+  border-radius: 9999px;
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
 }
 
 .scrollbar-hide {
-    scrollbar-width: none;
+  scrollbar-width: none;
 }
 .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 /* Famílias de transição (fade + direções) */
@@ -143,149 +143,149 @@ body {
 .fade-top-leave-active,
 .fade-bottom-enter-active,
 .fade-bottom-leave-active {
-    transition-property: color, background-color, border-color,
-        text-decoration-color, fill, stroke, opacity, box-shadow, transform,
-        filter, backdrop-filter;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 0.5s;
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter,
+    backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.5s;
 }
 .fade-enter-from,
 .fade-leave-to {
-    opacity: 0;
+  opacity: 0;
 }
 .fade-left-enter-from,
 .fade-left-leave-to {
-    --tw-translate-x: -100%;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-        rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-    opacity: 0;
+  --tw-translate-x: -100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  opacity: 0;
 }
 .fade-right-enter-from,
 .fade-right-leave-to {
-    --tw-translate-x: 100%;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-        rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-    opacity: 0;
+  --tw-translate-x: 100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  opacity: 0;
 }
 .fade-top-enter-from,
 .fade-top-leave-to {
-    --tw-translate-y: -100%;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-        rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-    opacity: 0;
+  --tw-translate-y: -100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  opacity: 0;
 }
 .fade-bottom-enter-from,
 .fade-bottom-leave-to {
-    --tw-translate-y: 100%;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-        rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-    opacity: 0;
+  --tw-translate-y: 100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  opacity: 0;
 }
 
 /* Zoom (menu modal) */
 .zoom-enter-active,
 .zoom-leave-active {
-    transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 0.5s;
-    transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.5s;
+  transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 .zoom-enter-from,
 .zoom-leave-to {
-    --tw-scale-x: 0;
-    --tw-scale-y: 0;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-        rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-    opacity: 0;
+  --tw-scale-x: 0;
+  --tw-scale-y: 0;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  opacity: 0;
 }
 
 /* Lista de rádio (entra da esquerda) */
 .radio-move,
 .radio-enter-active,
 .radio-leave-active {
-    transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 0.3s;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.3s;
 }
 .radio-enter-from,
 .radio-leave-to {
-    --tw-translate-x: -100%;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-        rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-    opacity: 0;
+  --tw-translate-x: -100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  opacity: 0;
 }
 .radio-leave-active {
-    position: absolute;
+  position: absolute;
 }
 
 /* Killfeed (entra da direita) */
 .top-right-move,
 .top-right-enter-active,
 .top-right-leave-active {
-    transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 0.3s;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.3s;
 }
 .top-right-enter-from,
 .top-right-leave-to {
-    --tw-translate-x: 100%;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-        rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-    opacity: 0;
+  --tw-translate-x: 100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  opacity: 0;
 }
 .top-right-leave-active {
-    position: absolute;
+  position: absolute;
 }
 
 /* Cupom (entra da esquerda, no meio) */
 .middle-left-move,
 .middle-left-enter-active,
 .middle-left-leave-active {
-    transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 0.3s;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.3s;
 }
 .middle-left-enter-from,
 .middle-left-leave-to {
-    --tw-translate-x: -100%;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-        rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-    opacity: 0;
+  --tw-translate-x: -100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  opacity: 0;
 }
 
 /* Onda do status líquido (Mode13) */
 .parallax > use {
-    animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+  animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
 }
 .parallax > use:first-child {
-    animation-delay: -2s;
-    animation-duration: 2.45s;
+  animation-delay: -2s;
+  animation-duration: 2.45s;
 }
 .parallax > use:nth-child(2) {
-    animation-delay: -3s;
-    animation-duration: 3.5s;
+  animation-delay: -3s;
+  animation-duration: 3.5s;
 }
 .parallax > use:nth-child(3) {
-    animation-delay: -4s;
-    animation-duration: 4.55s;
+  animation-delay: -4s;
+  animation-duration: 4.55s;
 }
 .parallax > use:nth-child(4) {
-    animation-delay: -5s;
-    animation-duration: 7s;
+  animation-delay: -5s;
+  animation-duration: 7s;
 }
 @keyframes move-forever {
-    0% {
-        transform: translate3d(-90px, 0, 0);
-    }
-    100% {
-        transform: translate3d(85px, 0, 0);
-    }
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
 }

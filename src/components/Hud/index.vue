@@ -46,7 +46,9 @@ const iconMap = {
 
 const icon = (name) =>
   iconMap[name][
-    ["fill", "line"].includes(settings.modes.icon) ? settings.modes.icon : "fill"
+    ["fill", "line"].includes(settings.modes.icon)
+      ? settings.modes.icon
+      : "fill"
   ];
 </script>
 
@@ -106,7 +108,9 @@ const icon = (name) =>
         :key="i"
         :class="[
           'size-6',
-          info.wantedLevel <= 0 || info.wantedLevel < 5 - i ? 'text-white/20' : '',
+          info.wantedLevel <= 0 || info.wantedLevel < 5 - i
+            ? 'text-white/20'
+            : '',
         ]"
       />
     </div>
@@ -121,13 +125,19 @@ const icon = (name) =>
           <span class="text-white/50">{{ ammoPad }}</span>
           <span>{{ info.weapon.ammo.current }}</span>
         </p>
-        <div class="text-sm rounded-l flex items-center justify-end gap-1 text-white/50">
+        <div
+          class="text-sm rounded-l flex items-center justify-end gap-1 text-white/50"
+        >
           {{ info.weapon.ammo.stored }}
           <Ammo class="w-3 h-3" />
         </div>
       </div>
     </div>
-    <div v-if="settings.experience.display" class="flex items-center gap-2" key="battlepass-xp">
+    <div
+      v-if="settings.experience.display"
+      class="flex items-center gap-2"
+      key="battlepass-xp"
+    >
       <Star class="size-5 text-amber-500" />
       <p
         class="font-extrabold text-xl [text-shadow:-0.125rem_0_rgb(0_0_0/0.25),0_0.125rem_rgb(0_0_0/0.25),0.125rem_0_rgb(0_0_0/0.25),0_-0.125rem_rgb(0_0_0/0.25)] drop-shadow-light"
@@ -136,7 +146,11 @@ const icon = (name) =>
         +{{ settings.experience.amount }} XP
       </p>
     </div>
-    <div v-if="settings.battlepass.display" class="flex items-center gap-2" key="battlepass-level">
+    <div
+      v-if="settings.battlepass.display"
+      class="flex items-center gap-2"
+      key="battlepass-level"
+    >
       <Crown class="size-5 text-amber-500" />
       <p
         class="font-extrabold text-xl [text-shadow:-0.125rem_0_rgb(0_0_0/0.25),0_0.125rem_rgb(0_0_0/0.25),0.125rem_0_rgb(0_0_0/0.25),0_-0.125rem_rgb(0_0_0/0.25)] drop-shadow-light"

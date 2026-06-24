@@ -77,7 +77,9 @@ const iconMap = {
 
 const icon = (name) =>
   iconMap[name][
-    ["fill", "line"].includes(settings.modes.icon) ? settings.modes.icon : "fill"
+    ["fill", "line"].includes(settings.modes.icon)
+      ? settings.modes.icon
+      : "fill"
   ];
 
 const select = (style) => {
@@ -123,19 +125,54 @@ const select = (style) => {
         <p class="text-white/50">Clique para selecionar esse estilo</p>
       </div>
       <div class="flex items-center gap-4">
-        <component :is="comp" :icon="icon('Health')" color="health" :percentage="50" />
-        <component :is="comp" :icon="icon('Armor')" color="armor" :percentage="50" />
-        <component :is="comp" :icon="icon('Hunger')" color="hunger" :percentage="50" />
-        <component :is="comp" :icon="icon('Thirst')" color="thirst" :percentage="50" />
-        <component :is="comp" :icon="icon('Stress')" color="stress" :percentage="50" />
-        <component :is="comp" :icon="icon('Luck')" color="luck" :percentage="50" />
+        <component
+          :is="comp"
+          :icon="icon('Health')"
+          color="health"
+          :percentage="50"
+        />
+        <component
+          :is="comp"
+          :icon="icon('Armor')"
+          color="armor"
+          :percentage="50"
+        />
+        <component
+          :is="comp"
+          :icon="icon('Hunger')"
+          color="hunger"
+          :percentage="50"
+        />
+        <component
+          :is="comp"
+          :icon="icon('Thirst')"
+          color="thirst"
+          :percentage="50"
+        />
+        <component
+          :is="comp"
+          :icon="icon('Stress')"
+          color="stress"
+          :percentage="50"
+        />
+        <component
+          :is="comp"
+          :icon="icon('Luck')"
+          color="luck"
+          :percentage="50"
+        />
         <component
           :is="comp"
           :icon="icon('Dexterity')"
           color="dexterity"
           :percentage="50"
         />
-        <component :is="comp" :icon="icon('Repose')" color="repose" :percentage="50" />
+        <component
+          :is="comp"
+          :icon="icon('Repose')"
+          color="repose"
+          :percentage="50"
+        />
       </div>
     </div>
   </div>

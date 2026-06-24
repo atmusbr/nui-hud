@@ -40,7 +40,9 @@ const rpm = computed(() =>
   Math.min(Math.max((props.vehicle.rpm / 10) * 100 * 10, 0), 100),
 );
 const fuel = computed(() => Math.min(Math.max(props.vehicle.fuel, 0), 100));
-const nitro = computed(() => 0.05 * Math.min(Math.max(props.vehicle.nitro, 0), 2000));
+const nitro = computed(
+  () => 0.05 * Math.min(Math.max(props.vehicle.nitro, 0), 2000),
+);
 const gear = computed(() =>
   props.vehicle.speed === 0 || props.vehicle.gear === 0
     ? "N"
@@ -53,7 +55,11 @@ const gear = computed(() =>
 <template>
   <div class="relative">
     <div class="w-80 aspect-[27.5/6.98] relative">
-      <svg class="w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 69.8">
+      <svg
+        class="w-full"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 275 69.8"
+      >
         <path
           class="stroke-hud-rpm/40"
           fill="none"
@@ -80,7 +86,7 @@ const gear = computed(() =>
           <div
             class="flex items-center justify-center min-w-6 h-6 px-1 rounded bg-white/10 text-sm font-semibold drop-shadow-light"
           >
-            {{ gear || 'N' }}
+            {{ gear || "N" }}
           </div>
           <p class="text-4xl font-semibold">
             <span class="text-white/50">{{ pad }}</span>
@@ -119,7 +125,10 @@ const gear = computed(() =>
             <div
               class="flex-1 border overflow-hidden rounded h-1.5 border-hud-fuel bg-hud-fuel/30"
             >
-              <div class="h-full rounded bg-hud-fuel" :style="{ width: fuel + '%' }" />
+              <div
+                class="h-full rounded bg-hud-fuel"
+                :style="{ width: fuel + '%' }"
+              />
             </div>
             <Fuel
               :class="[
@@ -132,7 +141,10 @@ const gear = computed(() =>
             <div
               class="flex-1 border overflow-hidden rounded h-1.5 border-hud-nitro bg-hud-nitro/30"
             >
-              <div class="h-full rounded bg-hud-nitro" :style="{ width: nitro + '%' }" />
+              <div
+                class="h-full rounded bg-hud-nitro"
+                :style="{ width: nitro + '%' }"
+              />
             </div>
             <Nitro
               :class="[

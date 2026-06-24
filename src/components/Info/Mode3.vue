@@ -12,7 +12,10 @@ defineProps({
   <div class="flex items-center gap-2.5">
     <component
       :is="icon"
-      :class="['size-5 min-w-5 min-h-5', active ? 'text-green-500' : 'opacity-75']"
+      :class="[
+        'size-5 min-w-5 min-h-5',
+        active ? 'text-green-500' : 'opacity-75',
+      ]"
     />
     <div
       :class="[

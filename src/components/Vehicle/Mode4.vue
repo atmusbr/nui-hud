@@ -165,13 +165,17 @@ const nitroPct = computed(() =>
       >
         <ChevronLeft class="size-4 text-white/40" />
         <p>
-          {{ vehicle.gear === 0 ? "N" : vehicle.gear === -1 ? "R" : vehicle.gear }}
+          {{
+            vehicle.gear === 0 ? "N" : vehicle.gear === -1 ? "R" : vehicle.gear
+          }}
         </p>
         <ChevronRight class="size-4 text-white/40" />
       </div>
     </div>
 
-    <div class="absolute top-16 left-1/2 -translate-x-1/2 flex items-center gap-3">
+    <div
+      class="absolute top-16 left-1/2 -translate-x-1/2 flex items-center gap-3"
+    >
       <Seatbelt
         :class="[
           'size-3 drop-shadow-light',
@@ -181,7 +185,9 @@ const nitroPct = computed(() =>
       <Engine
         :class="[
           'size-4 drop-shadow-light',
-          vehicle.engine <= 300 ? 'text-white animate-flashing' : 'text-white/50',
+          vehicle.engine <= 300
+            ? 'text-white animate-flashing'
+            : 'text-white/50',
         ]"
       />
       <Doors
@@ -192,16 +198,60 @@ const nitroPct = computed(() =>
       />
     </div>
 
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:90%;left:12%;">0</p>
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:68%;left:12%;">1</p>
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:48%;left:16%;">2</p>
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:31%;left:25%;">3</p>
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:20%;left:36%;">4</p>
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:15%;left:49%;">5</p>
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:20%;right:36%;">6</p>
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:31%;right:25%;">7</p>
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:48%;right:16%;">8</p>
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:68%;right:12%;">9</p>
-    <p class="absolute font-light font-rajdhani text-xs drop-shadow-light" style="top:90%;right:12%;">10</p>
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 90%; left: 12%"
+      >0</p
+    >
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 68%; left: 12%"
+      >1</p
+    >
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 48%; left: 16%"
+      >2</p
+    >
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 31%; left: 25%"
+      >3</p
+    >
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 20%; left: 36%"
+      >4</p
+    >
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 15%; left: 49%"
+      >5</p
+    >
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 20%; right: 36%"
+      >6</p
+    >
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 31%; right: 25%"
+      >7</p
+    >
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 48%; right: 16%"
+      >8</p
+    >
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 68%; right: 12%"
+      >9</p
+    >
+    <p
+      class="absolute font-light font-rajdhani text-xs drop-shadow-light"
+      style="top: 90%; right: 12%"
+      >10</p
+    >
   </div>
 </template>

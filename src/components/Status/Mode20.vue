@@ -14,35 +14,35 @@ const clamped = computed(() => Math.min(Math.max(props.percentage, 0), 100));
 <template>
   <Base :color="color">
     <div class="size-11 flex items-center justify-center">
-    <svg class="size-9 rotate-45 overflow-visible" viewBox="0 0 40 40">
-      <rect
-        class="stroke-black/50"
-        fill="none"
-        :stroke-width="2"
-        stroke-miterlimit="10"
-        :x="1"
-        :y="1"
-        :width="38"
-        :height="38"
-        :rx="6"
-        :ry="6"
-        :stroke-dasharray="circumference"
-      />
-      <rect
-        class="stroke-main"
-        fill="none"
-        :stroke-width="2"
-        stroke-miterlimit="10"
-        :x="1"
-        :y="1"
-        :width="38"
-        :height="38"
-        :rx="6"
-        :ry="6"
-        :stroke-dasharray="circumference"
-        :stroke-dashoffset="circumference * ((100 - clamped) / 100)"
-      />
-    </svg>
+      <svg class="size-9 rotate-45 overflow-visible" viewBox="0 0 40 40">
+        <rect
+          class="stroke-black/50"
+          fill="none"
+          :stroke-width="2"
+          stroke-miterlimit="10"
+          :x="1"
+          :y="1"
+          :width="38"
+          :height="38"
+          :rx="6"
+          :ry="6"
+          :stroke-dasharray="circumference"
+        />
+        <rect
+          class="stroke-main"
+          fill="none"
+          :stroke-width="2"
+          stroke-miterlimit="10"
+          :x="1"
+          :y="1"
+          :width="38"
+          :height="38"
+          :rx="6"
+          :ry="6"
+          :stroke-dasharray="circumference"
+          :stroke-dashoffset="circumference * ((100 - clamped) / 100)"
+        />
+      </svg>
     </div>
     <component
       :is="icon"

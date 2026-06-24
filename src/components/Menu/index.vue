@@ -39,25 +39,33 @@ const settings = useSettingsStore();
           <div
             :class="[
               'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
           <div
             :class="[
               'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
           <div
             :class="[
               'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
           <div
             :class="[
               'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
         </div>

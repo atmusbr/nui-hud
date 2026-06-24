@@ -1,1 +1,1 @@
-export const isEnvBrowser = () => !window?.invokeNative
+export const isEnvBrowser = () => !window?.invokeNative;

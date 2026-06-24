@@ -1,7 +1,8 @@
 <script setup>
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
-import { hexToRgb, luminance, darkenColor } from "@utils/useColors";
+import useColors from "@utils/useColors";
+const { hexToRgb, luminance, darkenColor } = useColors;
 
 const settings = useSettingsStore();
 

@@ -33,7 +33,7 @@ const surfaceY = computed(() => 40 * (1 - value.value / 100));
           <circle :r="15" :cx="20" :cy="20" />
         </clipPath>
         <clipPath :id="dashedClipId">
-          <use :xlink:href="`#${dashedId}`" style="overflow:visible" />
+          <use :xlink:href="`#${dashedId}`" style="overflow: visible" />
         </clipPath>
       </defs>
       <circle :r="15" :cx="20" :cy="20" class="fill-black/50" />
@@ -64,10 +64,30 @@ const surfaceY = computed(() => 40 * (1 - value.value / 100));
           shape-rendering="auto"
         >
           <g class="parallax">
-            <use :class="theme.grayscale ? 'fill-neutral-100/70' : 'fill-main/70'" :xlink:href="`#${waveId}`" x="48" y="0" />
-            <use :class="theme.grayscale ? 'fill-neutral-100/50' : 'fill-main/50'" :xlink:href="`#${waveId}`" x="48" y="3" />
-            <use :class="theme.grayscale ? 'fill-neutral-100/30' : 'fill-main/30'" :xlink:href="`#${waveId}`" x="48" y="5" />
-            <use :class="theme.grayscale ? 'fill-neutral-100' : 'fill-main'" :xlink:href="`#${waveId}`" x="48" y="7" />
+            <use
+              :class="theme.grayscale ? 'fill-neutral-100/70' : 'fill-main/70'"
+              :xlink:href="`#${waveId}`"
+              x="48"
+              y="0"
+            />
+            <use
+              :class="theme.grayscale ? 'fill-neutral-100/50' : 'fill-main/50'"
+              :xlink:href="`#${waveId}`"
+              x="48"
+              y="3"
+            />
+            <use
+              :class="theme.grayscale ? 'fill-neutral-100/30' : 'fill-main/30'"
+              :xlink:href="`#${waveId}`"
+              x="48"
+              y="5"
+            />
+            <use
+              :class="theme.grayscale ? 'fill-neutral-100' : 'fill-main'"
+              :xlink:href="`#${waveId}`"
+              x="48"
+              y="7"
+            />
           </g>
         </svg>
       </g>

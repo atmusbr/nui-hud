@@ -22,36 +22,65 @@ const value = computed(() => Math.max(0, Math.min(100, props.percentage)));
           <div
             class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 size-10 flex flex-col justify-end"
           >
-          <div
-            class="relative transition-all"
-            :class="theme.grayscale ? 'bg-neutral-100' : 'bg-main'"
-            :style="{ height: value === 100 ? `${value}%` : `calc(${value}% - 0.25rem)` }"
-          >
-            <svg
-              v-if="value > 0 && value < 100"
-              class="absolute -top-2 left-0 w-full h-2"
-              xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink"
-              viewBox="0 24 150 28"
-              preserveAspectRatio="none"
-              shape-rendering="auto"
+            <div
+              class="relative transition-all"
+              :class="theme.grayscale ? 'bg-neutral-100' : 'bg-main'"
+              :style="{
+                height:
+                  value === 100 ? `${value}%` : `calc(${value}% - 0.25rem)`,
+              }"
             >
-              <defs>
-                <path
-                  :id="waveId"
-                  d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352Z"
-                />
-              </defs>
-              <g class="parallax">
-                <use :class="theme.grayscale ? 'fill-neutral-100/70' : 'fill-main/70'" :xlink:href="`#${waveId}`" x="48" y="0" />
-                <use :class="theme.grayscale ? 'fill-neutral-100/50' : 'fill-main/50'" :xlink:href="`#${waveId}`" x="48" y="3" />
-                <use :class="theme.grayscale ? 'fill-neutral-100/30' : 'fill-main/30'" :xlink:href="`#${waveId}`" x="48" y="5" />
-                <use :class="theme.grayscale ? 'fill-neutral-100' : 'fill-main'" :xlink:href="`#${waveId}`" x="48" y="7" />
-              </g>
-            </svg>
+              <svg
+                v-if="value > 0 && value < 100"
+                class="absolute -top-2 left-0 w-full h-2"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 24 150 28"
+                preserveAspectRatio="none"
+                shape-rendering="auto"
+              >
+                <defs>
+                  <path
+                    :id="waveId"
+                    d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352Z"
+                  />
+                </defs>
+                <g class="parallax">
+                  <use
+                    :class="
+                      theme.grayscale ? 'fill-neutral-100/70' : 'fill-main/70'
+                    "
+                    :xlink:href="`#${waveId}`"
+                    x="48"
+                    y="0"
+                  />
+                  <use
+                    :class="
+                      theme.grayscale ? 'fill-neutral-100/50' : 'fill-main/50'
+                    "
+                    :xlink:href="`#${waveId}`"
+                    x="48"
+                    y="3"
+                  />
+                  <use
+                    :class="
+                      theme.grayscale ? 'fill-neutral-100/30' : 'fill-main/30'
+                    "
+                    :xlink:href="`#${waveId}`"
+                    x="48"
+                    y="5"
+                  />
+                  <use
+                    :class="theme.grayscale ? 'fill-neutral-100' : 'fill-main'"
+                    :xlink:href="`#${waveId}`"
+                    x="48"
+                    y="7"
+                  />
+                </g>
+              </svg>
+            </div>
           </div>
         </div>
-      </div>
       </div>
     </div>
     <component

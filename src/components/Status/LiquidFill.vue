@@ -29,10 +29,30 @@ const value = computed(() => Math.max(0, Math.min(100, props.percentage)));
           />
         </defs>
         <g class="parallax">
-          <use :class="theme.grayscale ? 'fill-neutral-100/70' : 'fill-main/70'" xlink:href="#wave" x="48" y="0" />
-          <use :class="theme.grayscale ? 'fill-neutral-100/50' : 'fill-main/50'" xlink:href="#wave" x="48" y="3" />
-          <use :class="theme.grayscale ? 'fill-neutral-100/30' : 'fill-main/30'" xlink:href="#wave" x="48" y="5" />
-          <use :class="theme.grayscale ? 'fill-neutral-100' : 'fill-main'" xlink:href="#wave" x="48" y="7" />
+          <use
+            :class="theme.grayscale ? 'fill-neutral-100/70' : 'fill-main/70'"
+            xlink:href="#wave"
+            x="48"
+            y="0"
+          />
+          <use
+            :class="theme.grayscale ? 'fill-neutral-100/50' : 'fill-main/50'"
+            xlink:href="#wave"
+            x="48"
+            y="3"
+          />
+          <use
+            :class="theme.grayscale ? 'fill-neutral-100/30' : 'fill-main/30'"
+            xlink:href="#wave"
+            x="48"
+            y="5"
+          />
+          <use
+            :class="theme.grayscale ? 'fill-neutral-100' : 'fill-main'"
+            xlink:href="#wave"
+            x="48"
+            y="7"
+          />
         </g>
       </svg>
     </div>

@@ -113,7 +113,9 @@ const redCircumference = 2 * Math.PI * 105;
         stroke-width="4"
         stroke-linecap="round"
         :stroke-dasharray="`${fuelCircumference}px`"
-        :stroke-dashoffset="fuelCircumference * ((100 - fuelOffset) / 100) + 'px'"
+        :stroke-dashoffset="
+          fuelCircumference * ((100 - fuelOffset) / 100) + 'px'
+        "
       />
     </svg>
     <svg
@@ -140,7 +142,9 @@ const redCircumference = 2 * Math.PI * 105;
         stroke-width="4"
         stroke-linecap="round"
         :stroke-dasharray="`${nitroCircumference}px`"
-        :stroke-dashoffset="nitroCircumference * ((100 - nitroOffset) / 100) + 'px'"
+        :stroke-dashoffset="
+          nitroCircumference * ((100 - nitroOffset) / 100) + 'px'
+        "
       />
     </svg>
     <svg
@@ -196,11 +200,57 @@ const redCircumference = 2 * Math.PI * 105;
       <div
         class="mx-auto mt-1 flex items-center justify-center min-w-5 h-5 px-1 rounded bg-white/10 text-xs font-semibold drop-shadow-light w-fit"
       >
-        {{ gear || 'N' }}
+        {{ gear || "N" }}
       </div>
     </div>
-    <p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:66%;left:28%;">0</p><p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:55%;left:21.5%;">1</p><p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:41%;left:20%;">2</p><p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:29%;left:25.5%;">3</p><p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:20.5%;left:35.5%;">4</p><p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:17.5%;left:48.5%;">5</p><p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:20.5%;right:35.5%;">6</p><p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:29%;right:25.5%;">7</p><p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:41%;right:20%;">8</p><p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:55%;right:21.5%;">9</p><p class="absolute font-rajdhani font-semibold text-sm drop-shadow-light" style="top:66%;right:28%;">10</p>
-    <div class="absolute bottom-9 left-1/2 -translate-x-1/2 flex items-center gap-3">
+    <p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 66%; left: 28%"
+      >0</p
+    ><p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 55%; left: 21.5%"
+      >1</p
+    ><p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 41%; left: 20%"
+      >2</p
+    ><p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 29%; left: 25.5%"
+      >3</p
+    ><p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 20.5%; left: 35.5%"
+      >4</p
+    ><p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 17.5%; left: 48.5%"
+      >5</p
+    ><p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 20.5%; right: 35.5%"
+      >6</p
+    ><p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 29%; right: 25.5%"
+      >7</p
+    ><p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 41%; right: 20%"
+      >8</p
+    ><p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 55%; right: 21.5%"
+      >9</p
+    ><p
+      class="absolute font-rajdhani font-semibold text-sm drop-shadow-light"
+      style="top: 66%; right: 28%"
+      >10</p
+    >
+    <div
+      class="absolute bottom-9 left-1/2 -translate-x-1/2 flex items-center gap-3"
+    >
       <Doors
         :class="[
           'w-4 h-4 drop-shadow-light',
@@ -216,7 +266,11 @@ const redCircumference = 2 * Math.PI * 105;
       <Engine
         :class="[
           'w-5 h-5 drop-shadow-light',
-          [vehicle.engine <= 300 ? 'text-white animate-flashing' : 'text-white/50'],
+          [
+            vehicle.engine <= 300
+              ? 'text-white animate-flashing'
+              : 'text-white/50',
+          ],
         ]"
       />
     </div>

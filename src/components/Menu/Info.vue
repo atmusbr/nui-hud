@@ -29,8 +29,12 @@ const row = [...base, ...base];
     <h2 class="text-2xl font-bold">Informações</h2>
     <p class="text-white/50">Selecione o estilo das informações</p>
     <div class="mt-4 flex-1 overflow-hidden effect-at-middle relative">
-      <div class="-rotate-3 h-full flex flex-col items-center justify-center gap-14">
-        <div class="relative w-full flex items-center gap-[1.45rem] animate-infobar1">
+      <div
+        class="-rotate-3 h-full flex flex-col items-center justify-center gap-14"
+      >
+        <div
+          class="relative w-full flex items-center gap-[1.45rem] animate-infobar1"
+        >
           <InfoMode1
             v-for="(item, i) in row"
             :key="i"
@@ -39,7 +43,9 @@ const row = [...base, ...base];
             :title="item.title"
           />
         </div>
-        <div class="relative w-full flex items-center gap-[1.45rem] animate-infobar2">
+        <div
+          class="relative w-full flex items-center gap-[1.45rem] animate-infobar2"
+        >
           <InfoMode2
             v-for="(item, i) in row"
             :key="i"
@@ -48,7 +54,9 @@ const row = [...base, ...base];
             :title="item.title"
           />
         </div>
-        <div class="relative w-full flex items-center gap-[1.45rem] animate-infobar3">
+        <div
+          class="relative w-full flex items-center gap-[1.45rem] animate-infobar3"
+        >
           <InfoMode3
             v-for="(item, i) in row"
             :key="i"

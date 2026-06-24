@@ -28,20 +28,30 @@ const settings = useSettingsStore();
 
 const beltAlarm = new Audio("sounds/belt-alarm.ogg");
 
-useNuiEvent("Body", (e) => (typeof e === "boolean" ? (settings.display = e) : null));
+useNuiEvent("Body", (e) =>
+  typeof e === "boolean" ? (settings.display = e) : null,
+);
 useNuiEvent("VoiceState", (e) =>
   typeof e === "boolean" ? (settings.voiceState = e) : null,
 );
-useNuiEvent("Health", (e) => (typeof e === "number" ? (info.health = e) : null));
+useNuiEvent("Health", (e) =>
+  typeof e === "number" ? (info.health = e) : null,
+);
 useNuiEvent("Armour", (e) => (typeof e === "number" ? (info.armor = e) : null));
-useNuiEvent("Hunger", (e) => (typeof e === "number" ? (info.hunger = e) : null));
-useNuiEvent("Thirst", (e) => (typeof e === "number" ? (info.thirst = e) : null));
+useNuiEvent("Hunger", (e) =>
+  typeof e === "number" ? (info.hunger = e) : null,
+);
+useNuiEvent("Thirst", (e) =>
+  typeof e === "number" ? (info.thirst = e) : null,
+);
 useNuiEvent("Oxygen", (e) => {
   typeof e === "number"
     ? ((info.oxygen.value = e), (info.oxygen.display = true))
     : (info.oxygen.display = false);
 });
-useNuiEvent("Stress", (e) => (typeof e === "number" ? (info.stress = e) : null));
+useNuiEvent("Stress", (e) =>
+  typeof e === "number" ? (info.stress = e) : null,
+);
 useNuiEvent("Luck", (e) => (typeof e === "number" ? (info.luck = e) : null));
 useNuiEvent("Dexterity", (e) =>
   typeof e === "number" ? (info.dexterity = e) : null,
@@ -65,7 +75,9 @@ useNuiEvent("Passport", (e) => (typeof e === "number" ? (info.id = e) : null));
 useNuiEvent("Safezone", (e) =>
   typeof e === "boolean" ? (info.safezone = e) : null,
 );
-useNuiEvent("Players", (e) => (typeof e === "number" ? (info.players = e) : null));
+useNuiEvent("Players", (e) =>
+  typeof e === "number" ? (info.players = e) : null,
+);
 useNuiEvent("Voip", (e) =>
   typeof e === "string" ? (info.voice.distance = e) : null,
 );
@@ -92,14 +104,19 @@ useNuiEvent("Coupon", (e) => {
     info.coupon.display = false;
   }
 });
-useNuiEvent("Gemstone", (e) => (typeof e === "number" ? (info.gemstone = e) : null));
+useNuiEvent("Gemstone", (e) =>
+  typeof e === "number" ? (info.gemstone = e) : null,
+);
 useNuiEvent("Frequency", (e) =>
   typeof e === "string" || typeof e === "number" ? (info.radio = e) : null,
 );
-useNuiEvent("Gemstone", (e) => (typeof e === "number" ? (info.gemstone = e) : null));
+useNuiEvent("Gemstone", (e) =>
+  typeof e === "number" ? (info.gemstone = e) : null,
+);
 useNuiEvent(
   "Frequency",
-  (e) => (info.radio = typeof e === "string" || typeof e === "number" ? e : null),
+  (e) =>
+    (info.radio = typeof e === "string" || typeof e === "number" ? e : null),
 );
 useNuiEvent("Radio", (e) => {
   if (!e || typeof e !== "object" || !e.Source) return;
@@ -108,14 +125,22 @@ useNuiEvent("Radio", (e) => {
     ? index === -1 && info.radioList.push({ Source: e.Source, Name: e.Name })
     : index !== -1 && info.radioList.splice(index, 1);
 });
-useNuiEvent("Vehicle", (e) => (typeof e === "boolean" ? (vehicle.display = e) : null));
+useNuiEvent("Vehicle", (e) =>
+  typeof e === "boolean" ? (vehicle.display = e) : null,
+);
 useNuiEvent("EngineHealth", (e) =>
   typeof e === "number" ? (vehicle.engine = e) : null,
 );
-useNuiEvent("Locked", (e) => (typeof e === "number" ? (vehicle.doors = 2 === e) : null));
-useNuiEvent("Nitro", (e) => (typeof e === "number" ? (vehicle.nitro = e) : null));
+useNuiEvent("Locked", (e) =>
+  typeof e === "number" ? (vehicle.doors = 2 === e) : null,
+);
+useNuiEvent("Nitro", (e) =>
+  typeof e === "number" ? (vehicle.nitro = e) : null,
+);
 useNuiEvent("Fuel", (e) => (typeof e === "number" ? (vehicle.fuel = e) : null));
-useNuiEvent("Speed", (e) => (typeof e === "number" ? (vehicle.speed = e) : null));
+useNuiEvent("Speed", (e) =>
+  typeof e === "number" ? (vehicle.speed = e) : null,
+);
 useNuiEvent("Gear", (e) => (typeof e === "number" ? (vehicle.gear = e) : null));
 useNuiEvent("Rpm", (e) => (typeof e === "number" ? (vehicle.rpm = e) : null));
 useNuiEvent("Seatbelt", (e) =>
@@ -144,7 +169,10 @@ useNuiEvent("Video", (e) => {
 });
 useNuiEvent("Domination", (e) => {
   if (!e || typeof e !== "object" || !e.Max || !e.Data)
-    return (settings.domination.display = false), void (settings.domination.list = {});
+    return (
+      (settings.domination.display = false),
+      void (settings.domination.list = {})
+    );
   const { Max, Data } = e;
   settings.domination.max = Max;
   settings.domination.list = Data;
@@ -259,12 +287,35 @@ onMounted(() => {
   const vehicleMode = localStorage.getItem("hud-vehicle-mode");
 
   if (infoMode)
-    settings.modes.info = ["1", "2", "3"].includes(infoMode) ? parseInt(infoMode) : 1;
+    settings.modes.info = ["1", "2", "3"].includes(infoMode)
+      ? parseInt(infoMode)
+      : 1;
   if (iconMode)
-    settings.modes.icon = ["fill", "line"].includes(iconMode) ? iconMode : "fill";
+    settings.modes.icon = ["fill", "line"].includes(iconMode)
+      ? iconMode
+      : "fill";
   if (statusMode)
     settings.modes.status = [
-      "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
     ].includes(statusMode)
       ? parseInt(statusMode)
       : 1;

@@ -36,8 +36,12 @@ const row = [...base, ...base];
     <h2 class="text-2xl font-bold">Barra de status</h2>
     <p class="text-white/50">Selecione o estilo da barra de status</p>
     <div class="mt-4 flex-1 overflow-hidden effect-at-middle relative">
-      <div class="-rotate-3 h-full flex flex-col items-center justify-center gap-4">
-        <div class="relative w-full flex items-center gap-[1.45rem] animate-statusbar1">
+      <div
+        class="-rotate-3 h-full flex flex-col items-center justify-center gap-4"
+      >
+        <div
+          class="relative w-full flex items-center gap-[1.45rem] animate-statusbar1"
+        >
           <StatusMode1
             v-for="(item, i) in row"
             :key="i"
@@ -46,7 +50,9 @@ const row = [...base, ...base];
             :percentage="50"
           />
         </div>
-        <div class="relative w-full flex items-center gap-[1.45rem] animate-statusbar2">
+        <div
+          class="relative w-full flex items-center gap-[1.45rem] animate-statusbar2"
+        >
           <StatusMode5
             v-for="(item, i) in row"
             :key="i"
@@ -55,7 +61,9 @@ const row = [...base, ...base];
             :percentage="50"
           />
         </div>
-        <div class="relative w-full flex items-center gap-[1.45rem] animate-statusbar3">
+        <div
+          class="relative w-full flex items-center gap-[1.45rem] animate-statusbar3"
+        >
           <StatusMode9
             v-for="(item, i) in row"
             :key="i"
@@ -64,7 +72,9 @@ const row = [...base, ...base];
             :percentage="50"
           />
         </div>
-        <div class="relative w-full flex items-center gap-[1.45rem] animate-statusbar2">
+        <div
+          class="relative w-full flex items-center gap-[1.45rem] animate-statusbar2"
+        >
           <StatusMode13
             v-for="(item, i) in row"
             :key="i"

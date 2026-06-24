@@ -27,12 +27,21 @@ const settings = useSettingsStore();
         <component
           :is="
             settings.modes.icon === 'line'
-              ? toast.victim ? DeathLine : SkullLine
-              : toast.victim ? DeathFill : SkullFill
+              ? toast.victim
+                ? DeathLine
+                : SkullLine
+              : toast.victim
+                ? DeathFill
+                : SkullFill
           "
-          :class="['size-4 min-w-4', theme.grayscale ? 'text-white/50' : 'text-main']"
+          :class="[
+            'size-4 min-w-4',
+            theme.grayscale ? 'text-white/50' : 'text-main',
+          ]"
         />
-        <p v-if="toast.victim" class="text-sm whitespace-nowrap">{{ toast.victim }}</p>
+        <p v-if="toast.victim" class="text-sm whitespace-nowrap">{{
+          toast.victim
+        }}</p>
       </li>
     </TransitionGroup>
   </div>

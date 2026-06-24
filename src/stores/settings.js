@@ -1,7 +1,8 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 import fetchNui from "@utils/fetchNui";
-import { hexToRgb } from "@utils/useColors";
+import useColors from "@utils/useColors";
+const { hexToRgb } = useColors;
 import { theme } from "@stores/theme";
 
 import InfoMode1 from "@components/Info/Mode1.vue";

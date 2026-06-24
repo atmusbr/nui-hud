@@ -15,7 +15,15 @@ const clamped = computed(() => Math.min(Math.max(props.percentage, 0), 100));
 <template>
   <Base :color="color">
     <svg class="w-11 h-11 overflow-visible" viewBox="0 0 40 40">
-      <rect class="fill-black/50" :x="0" :y="0" :width="size" :height="size" :rx="6" :ry="6" />
+      <rect
+        class="fill-black/50"
+        :x="0"
+        :y="0"
+        :width="size"
+        :height="size"
+        :rx="6"
+        :ry="6"
+      />
       <rect
         class="stroke-white/5"
         fill="none"

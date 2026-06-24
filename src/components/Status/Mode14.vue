@@ -25,10 +25,24 @@ const clamped = computed(() => Math.min(Math.max(props.percentage, 0), 100));
         />
       </defs>
       <clipPath :id="progressId">
-        <use :xlink:href="`#${dashedId}`" style="overflow:visible" />
+        <use :xlink:href="`#${dashedId}`" style="overflow: visible" />
       </clipPath>
-      <circle :r="14" :cx="20" :cy="20" fill="transparent" :stroke-width="4" class="fill-black/50" />
-      <circle :r="14" :cx="20" :cy="20" fill="transparent" :stroke-width="4" class="fill-main/30" />
+      <circle
+        :r="14"
+        :cx="20"
+        :cy="20"
+        fill="transparent"
+        :stroke-width="4"
+        class="fill-black/50"
+      />
+      <circle
+        :r="14"
+        :cx="20"
+        :cy="20"
+        fill="transparent"
+        :stroke-width="4"
+        class="fill-main/30"
+      />
       <circle
         :style="{ 'clip-path': `url(#${progressId})` }"
         :r="radius"

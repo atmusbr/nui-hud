@@ -31,7 +31,7 @@ if (import.meta.env.DEV && isEnvBrowser()) {
   };
 
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
+    const url = typeof input === "string" ? input : (input?.url ?? "");
     const match = /^https?:\/\/(?:hud|vrp|nui-fallback)\/(.+)$/.exec(url);
     if (!match) return realFetch(input, init);
 
@@ -39,7 +39,9 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     let body = {};
     try {
       if (init?.body) body = JSON.parse(init.body);
-    } catch { /* corpo não-JSON */ }
+    } catch {
+      /* corpo não-JSON */
+    }
 
     const handler = callbacks[method];
     const data = handler ? await handler(body) : {};
@@ -69,7 +71,8 @@ if (import.meta.env.DEV && isEnvBrowser()) {
   else document.addEventListener("DOMContentLoaded", applyAssets);
 
   // 4) Helpers de teste
-  const send = (Action, Payload) => window.postMessage({ Action, Payload }, "*");
+  const send = (Action, Payload) =>
+    window.postMessage({ Action, Payload }, "*");
 
   window.nui = {
     send,
@@ -108,17 +111,21 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     map: (v) => send("Map", v),
     menu: (v = true) => send("Menu", v),
     voiceState: (v) => send("VoiceState", v),
-    killfeed: (killer, victim) => send("Killfeed", { Killer: killer, Victim: victim }),
+    killfeed: (killer, victim) =>
+      send("Killfeed", { Killer: killer, Victim: victim }),
     experience: (v) => send("Experience", v),
     battlepass: (v) => send("Battlepass", v),
-    progress: (text, duration, item = "") => send("Progress", { Text: text, Duration: duration, Item: item }),
-    coupon: (code, desc, expiresAt) => send("Coupon", { Code: code, Description: desc, ExpiresAt: expiresAt }),
+    progress: (text, duration, item = "") =>
+      send("Progress", { Text: text, Duration: duration, Item: item }),
+    coupon: (code, desc, expiresAt) =>
+      send("Coupon", { Code: code, Description: desc, ExpiresAt: expiresAt }),
     couponHide: () => send("Coupon", null),
     domination: (max, data) => send("Domination", { Max: max, Data: data }),
     dominationHide: () => send("Domination", null),
     video: (code) => send("Video", code),
     videoHide: () => send("Video", null),
-    weapons: (name, current, stored) => send("Weapons", { Name: name, Current: current, Stored: stored }),
+    weapons: (name, current, stored) =>
+      send("Weapons", { Name: name, Current: current, Stored: stored }),
     weaponsHide: () => send("Weapons", null),
   };
 

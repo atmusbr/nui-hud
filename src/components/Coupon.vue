@@ -97,13 +97,18 @@ function breakdown(total) {
 
 function tick() {
   const now = new Date();
-  const diff = Math.abs(Math.floor((now.getTime() - expiresAt.value.getTime()) / 1000));
+  const diff = Math.abs(
+    Math.floor((now.getTime() - expiresAt.value.getTime()) / 1000),
+  );
   const s = breakdown(diff);
 
   if (s.days > 0) remaining.value = `${s.days} dia${s.days > 1 ? "s" : ""}`;
-  else if (s.hours > 0) remaining.value = `${s.hours} hora${s.hours > 1 ? "s" : ""}`;
-  else if (s.minutes > 0) remaining.value = `${s.minutes} minuto${s.minutes > 1 ? "s" : ""}`;
-  else if (s.seconds > 0) remaining.value = `${s.seconds} segundo${s.seconds > 1 ? "s" : ""}`;
+  else if (s.hours > 0)
+    remaining.value = `${s.hours} hora${s.hours > 1 ? "s" : ""}`;
+  else if (s.minutes > 0)
+    remaining.value = `${s.minutes} minuto${s.minutes > 1 ? "s" : ""}`;
+  else if (s.seconds > 0)
+    remaining.value = `${s.seconds} segundo${s.seconds > 1 ? "s" : ""}`;
 
   if (s.days <= 0 && s.hours <= 0 && s.minutes <= 0 && s.seconds <= 0) {
     info.hideCoupon();
@@ -208,8 +213,12 @@ onBeforeUnmount(() => clearInterval(timer));
       <div class="relative z-10 pl-14">
         <div class="text-center py-3 pl-6 pr-9">
           <p class="font-light text-xs">USE O CUPOM</p>
-          <h2 class="font-semibold text-4xl text-main tracking-tight">{{ info.coupon.name }}</h2>
-          <p class="font-light leading-4 text-xs">{{ info.coupon.description }}</p>
+          <h2 class="font-semibold text-4xl text-main tracking-tight">{{
+            info.coupon.name
+          }}</h2>
+          <p class="font-light leading-4 text-xs">{{
+            info.coupon.description
+          }}</p>
         </div>
       </div>
 

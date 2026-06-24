@@ -37,7 +37,9 @@ const icons = {
 
 const icon = (name) =>
   icons[name][
-    ["fill", "line"].includes(settings.modes.icon) ? settings.modes.icon : "fill"
+    ["fill", "line"].includes(settings.modes.icon)
+      ? settings.modes.icon
+      : "fill"
   ];
 </script>
 

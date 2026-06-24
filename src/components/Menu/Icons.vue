@@ -19,8 +19,26 @@ import ReposeLine from "@icons/ReposeLine.vue";
 
 const settings = useSettingsStore();
 
-const fill = [HealthFill, ArmorFill, HungerFill, ThirstFill, StressFill, LuckFill, DexterityFill, ReposeFill];
-const line = [HealthLine, ArmorLine, HungerLine, ThirstLine, StressLine, LuckLine, DexterityLine, ReposeLine];
+const fill = [
+  HealthFill,
+  ArmorFill,
+  HungerFill,
+  ThirstFill,
+  StressFill,
+  LuckFill,
+  DexterityFill,
+  ReposeFill,
+];
+const line = [
+  HealthLine,
+  ArmorLine,
+  HungerLine,
+  ThirstLine,
+  StressLine,
+  LuckLine,
+  DexterityLine,
+  ReposeLine,
+];
 const fillRow = [...fill, ...fill, ...fill].slice(0, 20);
 const lineRow = [...line, ...line, ...line].slice(0, 20);
 </script>
@@ -33,13 +51,19 @@ const lineRow = [...line, ...line, ...line].slice(0, 20);
     <h2 class="text-2xl font-bold">Tipo de ícones</h2>
     <p class="text-white/50">Selecione o estilo dos ícones</p>
     <div class="mt-4 flex-1 overflow-hidden effect-at-middle relative">
-      <div class="-rotate-3 h-full flex flex-col items-center justify-center gap-16">
-        <div class="relative w-full flex items-center gap-[1.45rem] animate-iconbar1">
+      <div
+        class="-rotate-3 h-full flex flex-col items-center justify-center gap-16"
+      >
+        <div
+          class="relative w-full flex items-center gap-[1.45rem] animate-iconbar1"
+        >
           <div v-for="(icon, i) in fillRow" :key="i" class="relative size-11">
             <component :is="icon" class="size-8" />
           </div>
         </div>
-        <div class="relative w-full flex items-center gap-[1.45rem] animate-iconbar2">
+        <div
+          class="relative w-full flex items-center gap-[1.45rem] animate-iconbar2"
+        >
           <div v-for="(icon, i) in lineRow" :key="i" class="relative size-11">
             <component :is="icon" class="size-8" />
           </div>
