@@ -17,7 +17,6 @@ import Statusbar from "@components/Statusbar.vue";
 import Radio from "@components/Radio.vue";
 import Domination from "@components/Domination.vue";
 import Progress from "@components/Progress.vue";
-import Coupon from "@components/Coupon.vue";
 import Safezone from "@components/Safezone.vue";
 import Video from "@components/Video.vue";
 
@@ -93,16 +92,6 @@ useNuiEvent("Progress", (e) => {
   progress.display = true;
   progress.reset();
   progress.start();
-});
-useNuiEvent("Coupon", (e) => {
-  if (e && typeof e === "object") {
-    info.coupon.name = e.Code;
-    info.coupon.description = e.Description;
-    info.coupon.expiresAt = e.ExpiresAt;
-    info.coupon.display = true;
-  } else {
-    info.coupon.display = false;
-  }
 });
 useNuiEvent("Gemstone", (e) =>
   typeof e === "number" ? (info.gemstone = e) : null,
@@ -260,7 +249,7 @@ onMounted(() => {
     },
     "hud-percentage": { variable: "percentage", default: true },
     "hud-icons": { variable: "iconColor", default: null },
-    "hud-logo": { variable: "logo", default: 75 },
+    "hud-logo": { variable: "logo", default: { image: "logo.png", size: 75 } },
     "hud-alwaysWanted": { variable: "alwaysWanted", default: false },
     "hud-nitro": { rgb: true, default: "#f69d2a" },
     "hud-rpm": { rgb: true, default: "#FFFFFF" },
@@ -373,7 +362,6 @@ onMounted(() => {
       </div>
     </Transition>
     <Progress />
-    <Coupon />
     <Transition name="fade-bottom" appear>
       <Safezone v-if="settings.display && info.safezone" :key="0" />
     </Transition>

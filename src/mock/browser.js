@@ -117,9 +117,6 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     battlepass: (v) => send("Battlepass", v),
     progress: (text, duration, item = "") =>
       send("Progress", { Text: text, Duration: duration, Item: item }),
-    coupon: (code, desc, expiresAt) =>
-      send("Coupon", { Code: code, Description: desc, ExpiresAt: expiresAt }),
-    couponHide: () => send("Coupon", null),
     domination: (max, data) => send("Domination", { Max: max, Data: data }),
     dominationHide: () => send("Domination", null),
     video: (code) => send("Video", code),
@@ -157,7 +154,6 @@ if (import.meta.env.DEV && isEnvBrowser()) {
         "  nui.seatbelt(false) → alarme de cinto",
         "  nui.killfeed('Killer', 'Victim')",
         "  nui.progress('Carregando...', 5000)",
-        "  nui.coupon('PROMO10', 'Desconto 10%', '2026-12-31')",
         "  nui.menu(true) → abre menu",
         "  nui.experience(500) / nui.battlepass(1)",
         "  nui.weapons('Pistol', 15, 45)",

@@ -26,16 +26,6 @@ export const useInfoStore = defineStore("info", () => {
     ammo: { current: 0, stored: 0 },
   });
   const location = ref({ top: "", bottom: "" });
-  const coupon = ref({
-    display: false,
-    name: "",
-    description: "",
-    expiresAt: "",
-  });
-
-  const hideCoupon = () => {
-    coupon.value.display = false;
-  };
 
   const wantedLevel = computed(() =>
     wanted.value.length > 0 && wanted.value[0] > 0
@@ -78,8 +68,6 @@ export const useInfoStore = defineStore("info", () => {
     safezone,
     weapon,
     location,
-    coupon,
-    hideCoupon,
     wantedLevel,
     luckPercentage,
     dexterityPercentage,
