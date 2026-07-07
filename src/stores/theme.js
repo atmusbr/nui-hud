@@ -12,6 +12,6 @@ export const theme = ref({
   modes: { info: 3, icon: "fill", status: 10, vehicle: 3 },
   percentage: true,
   iconColor: null,
-  logo: { image: "logo.png", size: 75 },
+  logo: { image: "logo.webp", size: 75 },
   alwaysWanted: false,
 });
