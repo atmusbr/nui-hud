@@ -249,7 +249,7 @@ onMounted(() => {
     },
     "hud-percentage": { variable: "percentage", default: true },
     "hud-icons": { variable: "iconColor", default: null },
-    "hud-logo": { variable: "logo", default: { image: "logo.png", size: 75 } },
+    "hud-logo": { variable: "logo", default: { image: "logo.webp", size: 75 } },
     "hud-alwaysWanted": { variable: "alwaysWanted", default: false },
     "hud-nitro": { rgb: true, default: "#f69d2a" },
     "hud-rpm": { rgb: true, default: "#FFFFFF" },
