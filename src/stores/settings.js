@@ -42,6 +42,7 @@ export const useSettingsStore = defineStore("settings", () => {
   const menu = ref({ display: false, option: "" });
   const domination = ref({ display: false, max: 0, list: {} });
   const video = ref({ display: false, code: "" });
+  const request = ref({ display: false, title: "", message: "" });
   const modes = ref({ info: 1, icon: "fill", status: 1, vehicle: 1 });
   const experience = ref({ display: false, amount: 0 });
   const battlepass = ref({ display: false, amount: 0 });
@@ -140,6 +141,11 @@ export const useSettingsStore = defineStore("settings", () => {
     menu.value.option = "";
   };
 
+  const requestResponse = async (accepted) => {
+    await fetchNui(accepted ? "RequestSuccess" : "RequestFailure");
+    request.value.display = false;
+  };
+
   return {
     display,
     map,
@@ -147,6 +153,7 @@ export const useSettingsStore = defineStore("settings", () => {
     menu,
     domination,
     video,
+    request,
     modes,
     experience,
     battlepass,
@@ -156,5 +163,6 @@ export const useSettingsStore = defineStore("settings", () => {
     vehicle,
     status,
     closeMenu,
+    requestResponse
   };
 });

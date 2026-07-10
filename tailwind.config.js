@@ -48,6 +48,10 @@ export default {
         "hud-progress-circle": "rgb(var(--hud-progress-circle))",
         "hud-progress-letter": "rgb(var(--hud-progress-letter))",
         "hud-experience": "rgb(var(--hud-experience))",
+        "accept-letter": "rgb(var(--accept-letter))",
+        "accept-background": "rgb(var(--accept-background))",
+        "reject-letter": "rgb(var(--reject-letter))",
+        "reject-background": "rgb(var(--reject-background))",
       },
       borderWidth: {
         DEFAULT: "0.0625rem",

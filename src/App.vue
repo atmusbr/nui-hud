@@ -19,6 +19,7 @@ import Domination from "@components/Domination.vue";
 import Progress from "@components/Progress.vue";
 import Safezone from "@components/Safezone.vue";
 import Video from "@components/Video.vue";
+import Request from "@components/Request.vue";
 
 const info = useInfoStore();
 const vehicle = useVehicleStore();
@@ -154,6 +155,15 @@ useNuiEvent("Video", (e) => {
     ? ((settings.video.code = e), (settings.video.display = true))
     : (settings.video.display = false);
 });
+useNuiEvent("Request", (e) => {
+  const { Title, Message } = e;
+  settings.request.title = Title;
+  settings.request.message = Message;
+  settings.request.display = true;
+});
+useNuiEvent("RequestClose", () => { settings.request.display = false; });
+useNuiEvent("RequestY", () => settings.requestResponse(true));
+useNuiEvent("RequestU", () => settings.requestResponse(false));
 useNuiEvent("Domination", (e) => {
   if (!e || typeof e !== "object" || !e.Max || !e.Data)
     return (
@@ -241,6 +251,10 @@ onMounted(() => {
     "hud-progress-background": { rgb: true, default: "#FFFFFF" },
     "hud-progress-circle": { rgb: true, default: "#5865f2" },
     "hud-progress-letter": { rgb: true, default: "#FFFFFF" },
+    "accept-letter": { rgb: true, default: "#dcffe9" },
+    "accept-background": { rgb: true, default: "#3fa466" },
+    "reject-letter": { rgb: true, default: "#ffe8e8" },
+    "reject-background": { rgb: true, default: "#ad4443" },
   });
 
   const infoMode = localStorage.getItem("hud-info-mode");
@@ -339,5 +353,8 @@ onMounted(() => {
       <Safezone v-if="settings.display && info.safezone" :key="0" />
     </Transition>
     <Video />
+    <Transition name="fade-bottom" appear>
+      <Request v-if="settings.request.display" :key="0" />
+    </Transition>
   </div>
 </template>

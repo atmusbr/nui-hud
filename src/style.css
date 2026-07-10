@@ -26,6 +26,10 @@
   --hud-progress-circle: 88 101 242;
   --hud-progress-letter: 255 255 255;
   --hud-experience: 88 101 242;
+  --accept-letter: 220 255 233;
+  --accept-background: 63 164 102;
+  --reject-letter: 255 232 232;
+  --reject-background: 173 68 67;
 }
 
 @media screen and (max-width: 800px), screen and (max-height: 600px) {
