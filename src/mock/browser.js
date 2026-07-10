@@ -1,9 +1,9 @@
 import { isEnvBrowser } from "@utils/misc";
 
 if (import.meta.env.DEV && isEnvBrowser()) {
-  const THEME_URL = "https://atmusbr.github.io/theme.json";
-  const BACKGROUND_URL = "https://atmusbr.github.io/background.jpg";
-  const FAVICON_URL = "https://atmusbr.github.io/favicon.png";
+  const THEME_URL = "https://cdn.atmus.dev.br/theme.json";
+  const BACKGROUND_URL = "https://cdn.atmus.dev.br/background.jpg";
+  const FAVICON_URL = "https://cdn.atmus.dev.br/favicon.png";
 
   // 1) Resource name stub
   if (typeof window.GetParentResourceName !== "function") {
