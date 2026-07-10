@@ -46,6 +46,7 @@ export const useSettingsStore = defineStore("settings", () => {
   const modes = ref({ info: 1, icon: "fill", status: 1, vehicle: 1 });
   const experience = ref({ display: false, amount: 0 });
   const battlepass = ref({ display: false, amount: 0 });
+  const hoverfy = ref({ display: false, title: "", key: "", legend: "" });
 
   const icons = computed(() => {
     if (!theme.value.iconColor) return null;
@@ -162,6 +163,7 @@ export const useSettingsStore = defineStore("settings", () => {
     location,
     vehicle,
     status,
+    hoverfy,
     closeMenu,
     requestResponse
   };
