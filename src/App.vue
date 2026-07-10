@@ -25,8 +25,6 @@ const vehicle = useVehicleStore();
 const progress = useProgressStore();
 const settings = useSettingsStore();
 
-const beltAlarm = new Audio("sounds/belt-alarm.ogg");
-
 useNuiEvent("Body", (e) =>
   typeof e === "boolean" ? (settings.display = e) : null,
 );
@@ -211,31 +209,6 @@ useNuiEvent("Battlepass", (e) => {
 useKeyboard("Escape", () => {
   settings.menu.display && settings.closeMenu();
 });
-
-watch(
-  () => vehicle.seatbelt,
-  (val) => {
-    if (val) {
-      beltAlarm.pause();
-      beltAlarm.currentTime = 0;
-    } else if (vehicle.display) {
-      beltAlarm.play().catch(() => {});
-    }
-  },
-  { immediate: true },
-);
-watch(
-  () => vehicle.display,
-  (val) => {
-    if (!val || vehicle.seatbelt) {
-      beltAlarm.pause();
-      beltAlarm.currentTime = 0;
-    } else if (val && !vehicle.seatbelt) {
-      beltAlarm.play().catch(() => {});
-    }
-  },
-  { immediate: true },
-);
 
 onMounted(() => {
   registerTheme({
