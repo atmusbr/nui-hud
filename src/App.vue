@@ -172,15 +172,15 @@ useNuiEvent("Battlepass", (e) => {
   }, 3000);
 });
 useNuiEvent("Hoverfy", (e) => {
-  if (!e || typeof e !== "object" || !e.Title || !e.Legend || !e.Key) {
-    info.hoverfy.display = false
+  if (!e || typeof e !== "object" || !e.Title || !e.Key || !e.Legend) {
+    settings.hoverfy.display = false
     return;
   }
 
-  info.hoverfy.display = true;
-  info.hoverfy.title = e.Title;
-  info.hoverfy.key = e.Key;
-  info.hoverfy.legend = e.Legend;
+  settings.hoverfy.display = true;
+  settings.hoverfy.title = e.Title;
+  settings.hoverfy.key = e.Key;
+  settings.hoverfy.legend = e.Legend;
 });
 
 useKeyboard("Escape", () => {
