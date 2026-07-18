@@ -1,17 +1,9 @@
 <script setup>
 import { computed, watch } from "vue";
-import { useInfoStore } from "@stores/info";
 import { useProgressStore } from "@stores/progress";
-import { useSettingsStore } from "@/stores/settings";
 import itemImage from "@/utils/itemImage";
 
-const info = useInfoStore();
 const progress = useProgressStore();
-const settings = useSettingsStore();
-
-const bottomClass = computed(() =>
-  settings.display && info.safezone ? "bottom-28" : "bottom-12",
-);
 
 const barPct = computed(() => Math.min(100, Math.max(0, progress.percentage)));
 
@@ -40,14 +32,9 @@ watch(
 </script>
 
 <template>
-  <Transition name="fade">
-    <div
-      v-if="progress.display && progress.percentage <= 100"
-      :class="[
-        'absolute left-1/2 -translate-x-1/2 transition-all duration-300 flex flex-col items-center gap-2 w-72',
-        bottomClass,
-      ]"
-    >
+  <div
+    class="transition-all duration-300 flex flex-col items-center gap-2 w-72"
+  >
       <div
         class="py-3 px-3 flex items-center justify-between gap-2 w-full rounded-lg bg-[#0E1013]/65 bg-gradient-to-l from-hud-progress-circle/10"
       >
@@ -90,6 +77,5 @@ watch(
       <p class="text-center text-white/50">
         Pressione <span class="text-white font-bold">F6</span> para cancelar
       </p>
-    </div>
-  </Transition>
+  </div>
 </template>

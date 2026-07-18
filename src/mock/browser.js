@@ -28,6 +28,18 @@ if (import.meta.env.DEV && isEnvBrowser()) {
 
   const callbacks = {
     Theme: () => getTheme(),
+    CloseMenu: (body) => {
+      console.log("[mock] CloseMenu", body);
+      return {};
+    },
+    RequestSuccess: (body) => {
+      console.log("[mock] RequestSuccess", body);
+      return {};
+    },
+    RequestFailure: (body) => {
+      console.log("[mock] RequestFailure", body);
+      return {};
+    },
   };
 
   window.fetch = async (input, init) => {
@@ -115,6 +127,15 @@ if (import.meta.env.DEV && isEnvBrowser()) {
       send("Killfeed", { Killer: killer, Victim: victim }),
     experience: (v) => send("Experience", v),
     battlepass: (v) => send("Battlepass", v),
+    blood: (duration = 3000) => send("Blood", duration),
+    shortcuts: (
+      items = [
+        { Letter: "F1", Text: "Celular" },
+        { Letter: "F2", Text: "Inventário" },
+        { Letter: "M", Text: "Mapa" },
+      ],
+    ) => send("Shortcuts", items),
+    shortcutsHide: () => send("Shortcuts", null),
     progress: (text, duration, item = "") =>
       send("Progress", { Text: text, Duration: duration, Item: item }),
     domination: (max, data) => send("Domination", { Max: max, Data: data }),
@@ -124,6 +145,14 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     weapons: (name, current, stored) =>
       send("Weapons", { Name: name, Current: current, Stored: stored }),
     weaponsHide: () => send("Weapons", null),
+    request: (title = "Solicitação", message = "Deseja aceitar?") =>
+      send("Request", { Title: title, Message: message }),
+    requestClose: () => send("RequestClose"),
+    requestAccept: () => send("RequestY"),
+    requestReject: () => send("RequestU"),
+    hoverfy: (title = "Interagir", key = "E", legend = "Pressione para usar") =>
+      send("Hoverfy", { Title: title, Key: key, Legend: legend }),
+    hoverfyHide: () => send("Hoverfy", null),
   };
 
   const seed = () => {
@@ -145,6 +174,11 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     send("Players", 64);
     send("Voip", "normal");
     send("Gemstone", 5);
+    send("Shortcuts", [
+      { Letter: "F1", Text: "Celular" },
+      { Letter: "F2", Text: "Inventário" },
+      { Letter: "M", Text: "Mapa" },
+    ]);
 
     console.log(
       [
@@ -156,6 +190,10 @@ if (import.meta.env.DEV && isEnvBrowser()) {
         "  nui.progress('Carregando...', 5000)",
         "  nui.menu(true) → abre menu",
         "  nui.experience(500) / nui.battlepass(1)",
+        "  nui.blood(3000) → exibe o efeito de sangue por 3 segundos",
+        "  nui.shortcuts() / nui.shortcutsHide()",
+        "  nui.request('Título', 'Mensagem') / nui.requestAccept() / nui.requestReject()",
+        "  nui.hoverfy('Interagir', 'E', 'Pressione para usar') / nui.hoverfyHide()",
         "  nui.weapons('Pistol', 15, 45)",
         "  nui.domination(100, { 'Grupo A': 75 })",
         "  nui.send('AnyAction', payload) → evento customizado",

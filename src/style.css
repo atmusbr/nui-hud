@@ -146,7 +146,10 @@ body {
 .fade-top-enter-active,
 .fade-top-leave-active,
 .fade-bottom-enter-active,
-.fade-bottom-leave-active {
+.fade-bottom-leave-active,
+.fade-bottom-absolute-move,
+.fade-bottom-absolute-enter-active,
+.fade-bottom-absolute-leave-active {
   transition-property: color, background-color, border-color,
     text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter,
     backdrop-filter;
@@ -182,12 +185,17 @@ body {
   opacity: 0;
 }
 .fade-bottom-enter-from,
-.fade-bottom-leave-to {
+.fade-bottom-leave-to,
+.fade-bottom-absolute-enter-from,
+.fade-bottom-absolute-leave-to {
   --tw-translate-y: 100%;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y))
     rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
     scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   opacity: 0;
+}
+.fade-bottom-absolute-leave-active {
+  position: absolute;
 }
 
 /* Zoom (menu modal) */

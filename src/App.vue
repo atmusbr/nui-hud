@@ -21,6 +21,8 @@ import Safezone from "@components/Safezone.vue";
 import Video from "@components/Video.vue";
 import Request from "@components/Request.vue";
 import Hoverfy from "@components/Hoverfy.vue";
+import Blood from "@components/Blood.vue";
+import Shortcuts from "@components/Shortcuts.vue";
 
 const info = useInfoStore();
 const vehicle = useVehicleStore();
@@ -183,6 +185,31 @@ useNuiEvent("Hoverfy", (e) => {
   settings.hoverfy.legend = e.Legend;
 });
 
+let bloodTimeout = null;
+useNuiEvent("Blood", (e) => {
+  if (!e || typeof e !== "number" || e <= 0)
+    return;
+
+  settings.blood = true;
+
+  if (bloodTimeout)
+    clearTimeout(bloodTimeout);
+
+  bloodTimeout = setTimeout(() => {
+    settings.blood = false;
+    bloodTimeout = null;
+  }, e);
+});
+
+useNuiEvent("Shortcuts", (e) => {
+  if (e && typeof e === "object" && Array.isArray(e)) {
+    settings.shortcuts.items = e;
+    settings.shortcuts.display = true;
+  } else {
+    settings.shortcuts.display = false;
+  }
+});
+
 useKeyboard("Escape", () => {
   settings.menu.display && settings.closeMenu();
 });
@@ -242,6 +269,7 @@ onMounted(() => {
 
 <template>
   <div class="size-full flex items-center justify-center">
+    <Blood />
     <Transition name="fade">
       <VoiceState v-if="settings.voiceState" :key="0" />
     </Transition>
@@ -286,10 +314,21 @@ onMounted(() => {
         <component :is="settings.location" class="drop-shadow-light" />
       </div>
     </Transition>
-    <Progress />
-    <Transition name="fade-bottom" appear>
-      <Safezone v-if="settings.display && info.safezone" :key="0" />
-    </Transition>
+    <TransitionGroup
+      name="fade-bottom-absolute"
+      tag="div"
+      class="absolute bottom-10 left-0 w-full flex flex-col items-center justify-center gap-4"
+    >
+      <Progress
+        v-if="settings.display && progress.display && progress.percentage <= 100"
+        :key="0"
+      />
+      <Safezone v-if="settings.display && info.safezone" :key="1" />
+      <Shortcuts
+        v-if="settings.display && settings.shortcuts.display"
+        :key="2"
+      />
+    </TransitionGroup>
     <Video />
     <Transition name="fade-bottom" appear>
       <Request v-if="settings.request.display" :key="0" />
