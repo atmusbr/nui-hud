@@ -12,12 +12,7 @@ const settings = useSettingsStore();
       :key="index"
       class="flex items-center gap-2 relative"
     >
-      <div
-        :class="[
-          'relative h-8 min-w-8 flex items-center justify-center font-bold',
-          theme.grayscale ? 'text-white' : 'text-mainText',
-        ]"
-      >
+      <div class="relative h-8 min-w-8 flex items-center justify-center font-bold">
         <div
           class="absolute inset-0 rounded-[4px] border-2 border-main bg-neutral-900/50 bg-gradient-to-b from-main/0 to-main/20"
           aria-hidden="true"
