@@ -130,9 +130,9 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     blood: (duration = 3000) => send("Blood", duration),
     shortcuts: (
       items = [
-        { Letter: "F1", Text: "Celular" },
-        { Letter: "F2", Text: "Inventário" },
-        { Letter: "M", Text: "Mapa" },
+        { Letter: "K", Text: "Celular" },
+        { Letter: "G", Text: "Grupos" },
+        { Letter: "F5", Text: "Animações" },
       ],
     ) => send("Shortcuts", items),
     shortcutsHide: () => send("Shortcuts", null),
@@ -175,9 +175,9 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     send("Voip", "normal");
     send("Gemstone", 5);
     send("Shortcuts", [
-      { Letter: "F1", Text: "Celular" },
-      { Letter: "F2", Text: "Inventário" },
-      { Letter: "M", Text: "Mapa" },
+      { Letter: "K", Text: "Celular" },
+      { Letter: "G", Text: "Grupos" },
+      { Letter: "F5", Text: "Animações" },
     ]);
 
     console.log(
