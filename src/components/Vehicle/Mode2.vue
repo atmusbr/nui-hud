@@ -31,7 +31,7 @@ const gear = computed(() =>
 </script>
 
 <template>
-  <div class="relative">
+  <div class="relative origin-bottom-right max-[900px]:scale-90 max-[700px]:scale-75">
     <div class="w-60">
       <div class="flex items-center justify-between gap-4 mb-2">
         <div class="flex-1 flex items-center gap-2">

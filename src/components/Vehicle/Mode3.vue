@@ -31,7 +31,7 @@ const gear = computed(() =>
 </script>
 
 <template>
-  <div class="relative">
+  <div class="relative origin-bottom-right max-[900px]:scale-90 max-[700px]:scale-75">
     <div class="w-80 aspect-[27.5/6.98] relative">
       <svg
         class="w-full"

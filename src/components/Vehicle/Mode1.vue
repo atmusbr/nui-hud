@@ -44,7 +44,7 @@ const redCircumference = 2 * Math.PI * 105;
 </script>
 
 <template>
-  <div class="relative -mb-6 mr-1">
+  <div class="relative origin-bottom-right -mb-6 mr-1 max-[900px]:scale-90 max-[700px]:scale-75">
     <svg
       class="w-60 h-60 relative overflow-visible rotate-[135deg]"
       viewBox="0 0 220 220"
