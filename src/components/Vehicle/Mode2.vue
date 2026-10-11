@@ -1,5 +1,6 @@
 <script setup>
-import { ref, computed, watch } from "vue";
+import { computed } from "vue";
+import { useAnimatedSpeed } from "@composables/useAnimatedSpeed";
 import Fuel from "@icons/Fuel.vue";
 import Nitro from "@icons/Nitro.vue";
 import Engine from "@icons/Engine.vue";
@@ -8,30 +9,7 @@ import Seatbelt from "@icons/Seatbelt.vue";
 
 const props = defineProps({ vehicle: {} });
 
-const displaySpeed = ref(0);
-
-watch(
-  () => props.vehicle.speed,
-  (value) => {
-    const start = displaySpeed.value;
-    const diff = value - start;
-    if (diff === 0) return;
-    const steps = Math.abs(diff);
-    const delay = 100 / steps;
-    let i = 0;
-    const tick = () => {
-      if (i <= steps) {
-        const t = i / steps;
-        const eased = 1 - Math.pow(1 - t, 3);
-        displaySpeed.value = Math.round(start + diff * eased);
-        i++;
-        setTimeout(tick, delay);
-      }
-    };
-    tick();
-  },
-  { immediate: true },
-);
+const displaySpeed = useAnimatedSpeed(() => props.vehicle.speed);
 
 const pad = computed(() =>
   displaySpeed.value >= 100 ? "" : displaySpeed.value >= 10 ? "0" : "00",
