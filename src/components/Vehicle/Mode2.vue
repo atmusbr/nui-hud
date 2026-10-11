@@ -115,7 +115,7 @@ const gear = computed(() =>
           d="m0,40h5V0H0v40h0Zm235-16h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,0h5V0h-5v24h0Zm-7.58,16h5V0h-5v40h0Zm-7.58,0h5V0h-5v40h0Zm-7.58,0h5V0h-5v40h0Zm-7.58,0h5V0h-5v40h0Zm-7.58,0h5V0h-5v40h0Zm-7.58,0h5V0h-5v40h0Zm-7.58,0h5V0h-5v40h0Zm-7.58,0h5V0h-5v40h0Zm-7.58,0h5V0h-5v40Z"
         />
         <path
-          class="fill-hud-rpm transition-all duration-100 ease-linear"
+          class="fill-hud-rpm transition-all duration-150 ease-linear"
           fill-rule="evenodd"
           clip-rule="evenodd"
           :style="{ 'clip-path': 'url(#rpm)' }"

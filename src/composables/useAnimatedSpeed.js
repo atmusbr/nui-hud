@@ -15,7 +15,7 @@ export function useAnimatedSpeed(source) {
 
     if (start === target) return;
 
-    const duration = Math.min(220, Math.max(90, Math.abs(target - start) * 12));
+    const duration = 150;
     let startedAt = null;
 
     const tick = (timestamp) => {

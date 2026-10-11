@@ -47,7 +47,7 @@ const gear = computed(() =>
           d="M2.5,67.3l28.2-49.3C36.2,8.4,46.4,2.5,57.5,2.5h215"
         />
         <path
-          class="stroke-hud-rpm transition-all duration-100 ease-linear"
+          class="stroke-hud-rpm transition-all duration-150 ease-linear"
           fill="none"
           stroke-width="5"
           stroke-linecap="round"

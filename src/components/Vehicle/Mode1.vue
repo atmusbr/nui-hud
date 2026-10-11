@@ -61,7 +61,7 @@ const redCircumference = 2 * Math.PI * 105;
         :stroke-dashoffset="0.25 * rpmCircumference + 'px'"
       />
       <circle
-        class="stroke-hud-rpm transition-all ease-linear duration-100"
+        class="stroke-hud-rpm transition-all ease-linear duration-150"
         :r="90"
         cx="110"
         cy="110"
@@ -166,7 +166,7 @@ const redCircumference = 2 * Math.PI * 105;
       ]"
     />
     <Pointer
-      class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 transition-transform ease-linear duration-100 h-[9.125rem] w-1 text-hud-pointer"
+      class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 transition-transform ease-linear duration-150 h-[9.125rem] w-1 text-hud-pointer"
       :style="{ transform: `translate(-50%, -50%) rotate(${pointerAngle}deg)` }"
     />
     <div class="absolute left-1/2 -translate-x-1/2 top-[38%] text-center">
