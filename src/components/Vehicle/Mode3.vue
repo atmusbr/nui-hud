@@ -62,7 +62,7 @@ const gear = computed(() =>
       >
         <div class="flex-1 flex items-center gap-2">
           <div
-            class="flex items-center justify-center min-w-6 h-6 px-1 rounded bg-white/10 text-sm font-semibold drop-shadow-light"
+            class="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-white/10 text-sm font-semibold drop-shadow-light"
           >
             {{ gear || "N" }}
           </div>
@@ -70,7 +70,7 @@ const gear = computed(() =>
             <span class="text-white/50">{{ pad }}</span>
             <span>{{ displaySpeed }}</span>
           </p>
-          <div class="">
+          <div class="w-[4.75rem] shrink-0">
             <p class="text-white/50 text-xs -mt-1.5 drop-shadow-light">KM/H</p>
             <div class="flex items-center gap-2">
               <Seatbelt

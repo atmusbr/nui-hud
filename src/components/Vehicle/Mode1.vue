@@ -176,7 +176,7 @@ const redCircumference = 2 * Math.PI * 105;
       </p>
       <p class="text-white/50 text-xs -mt-1.5 drop-shadow-light">KM/H</p>
       <div
-        class="mx-auto mt-1 flex items-center justify-center min-w-5 h-5 px-1 rounded bg-white/10 text-xs font-semibold drop-shadow-light w-fit"
+        class="mx-auto mt-1 flex h-5 w-7 items-center justify-center rounded bg-white/10 text-xs font-semibold drop-shadow-light"
       >
         {{ gear || "N" }}
       </div>
