@@ -33,18 +33,18 @@ const gear = computed(() =>
 <template>
   <div class="relative origin-bottom-right max-[900px]:scale-90 max-[700px]:scale-75">
     <div class="w-60">
-      <div class="flex items-center justify-start gap-1.5 mb-2">
-        <div class="flex-none flex items-center gap-1">
+      <div class="flex items-center justify-start gap-1 mb-2">
+        <div class="flex-none flex items-center gap-1.5">
           <div
             class="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-white/10 text-sm font-semibold drop-shadow-light"
           >
             {{ gear || "N" }}
           </div>
-          <p class="w-[4.5rem] text-right text-4xl font-semibold tabular-nums whitespace-nowrap drop-shadow-light">
+          <p class="w-[4.5rem] text-center text-4xl font-semibold tabular-nums whitespace-nowrap drop-shadow-light">
             <span class="text-white/50">{{ pad }}</span>
             <span>{{ displaySpeed }}</span>
           </p>
-          <div class="w-[3.5rem] shrink-0">
+          <div class="w-[2rem] shrink-0">
             <p class="text-white/50 text-xs -mt-1.5 drop-shadow-light">KM/H</p>
             <div class="flex items-center gap-1">
               <Seatbelt
@@ -62,8 +62,8 @@ const gear = computed(() =>
             </div>
           </div>
         </div>
-        <div class="space-y-1.5 w-28 shrink-0">
-          <div class="flex items-center gap-1.5">
+        <div class="space-y-1 w-24 shrink-0">
+          <div class="flex items-center gap-1">
             <div
               class="min-w-0 flex-1 border overflow-hidden rounded h-1.5 border-hud-fuel bg-hud-fuel/30"
             >
@@ -79,7 +79,7 @@ const gear = computed(() =>
               ]"
             />
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1">
             <div
               class="min-w-0 flex-1 border overflow-hidden rounded h-1.5 border-hud-nitro bg-hud-nitro/30"
             >
