@@ -66,7 +66,7 @@ const gear = computed(() =>
           >
             {{ gear || "N" }}
           </div>
-          <p class="w-[5.25rem] text-right text-4xl font-semibold tabular-nums whitespace-nowrap">
+          <p class="w-[5.25rem] text-right text-4xl font-semibold tabular-nums whitespace-nowrap drop-shadow-light">
             <span class="text-white/50">{{ pad }}</span>
             <span>{{ displaySpeed }}</span>
           </p>
