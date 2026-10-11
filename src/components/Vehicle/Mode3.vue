@@ -58,21 +58,21 @@ const gear = computed(() =>
         />
       </svg>
       <div
-        class="w-full absolute top-1/2 left-0 -translate-y-1/2 mt-2 pl-12 flex items-center justify-between gap-2 mb-2"
+        class="w-full absolute top-1/2 left-0 -translate-y-1/2 mt-2 pl-12 flex items-center justify-start gap-1.5 mb-2"
       >
-        <div class="flex-1 flex items-center gap-1.5">
+        <div class="flex-none flex items-center gap-1">
           <div
             class="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-white/10 text-sm font-semibold drop-shadow-light"
           >
             {{ gear || "N" }}
           </div>
-          <p class="w-[5.25rem] text-right text-4xl font-semibold tabular-nums whitespace-nowrap drop-shadow-light">
+          <p class="w-[4.5rem] text-right text-4xl font-semibold tabular-nums whitespace-nowrap drop-shadow-light">
             <span class="text-white/50">{{ pad }}</span>
             <span>{{ displaySpeed }}</span>
           </p>
-          <div class="w-[4.75rem] shrink-0">
+          <div class="w-[4.25rem] shrink-0">
             <p class="text-white/50 text-xs -mt-1.5 drop-shadow-light">KM/H</p>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1">
               <Seatbelt
                 :class="[
                   'w-3 min-w-3 drop-shadow-light',

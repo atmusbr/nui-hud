@@ -33,20 +33,20 @@ const gear = computed(() =>
 <template>
   <div class="relative origin-bottom-right max-[900px]:scale-90 max-[700px]:scale-75">
     <div class="w-60">
-      <div class="flex items-center justify-between gap-2 mb-2">
-        <div class="flex-1 flex items-center gap-1.5">
+      <div class="flex items-center justify-start gap-1.5 mb-2">
+        <div class="flex-none flex items-center gap-1">
           <div
             class="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-white/10 text-sm font-semibold drop-shadow-light"
           >
             {{ gear || "N" }}
           </div>
-          <p class="w-[5.25rem] text-right text-4xl font-semibold tabular-nums whitespace-nowrap drop-shadow-light">
+          <p class="w-[4.5rem] text-right text-4xl font-semibold tabular-nums whitespace-nowrap drop-shadow-light">
             <span class="text-white/50">{{ pad }}</span>
             <span>{{ displaySpeed }}</span>
           </p>
-          <div class="w-[3.75rem] shrink-0">
+          <div class="w-[3.5rem] shrink-0">
             <p class="text-white/50 text-xs -mt-1.5 drop-shadow-light">KM/H</p>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1">
               <Seatbelt
                 :class="[
                   'w-3 min-w-3 drop-shadow-light',
