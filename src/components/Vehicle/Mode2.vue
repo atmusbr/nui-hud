@@ -50,13 +50,13 @@ const gear = computed(() =>
               <Seatbelt
                 :class="[
                   'w-3 min-w-3 drop-shadow-light',
-                  [vehicle.seatbelt ? 'text-white' : 'text-white/50'],
+                  [vehicle.seatbelt ? 'text-white' : 'text-red-400 animate-flashing'],
                 ]"
               />
               <Doors
                 :class="[
                   'w-3 min-w-3 drop-shadow-light',
-                  [vehicle.doors ? 'text-white' : 'text-white/50'],
+                  [vehicle.doors ? 'text-white' : 'text-amber-400 animate-flashing'],
                 ]"
               />
             </div>
@@ -75,7 +75,7 @@ const gear = computed(() =>
             <Fuel
               :class="[
                 'w-3.5 h-3.5 text-hud-fuel',
-                [fuel > 0 && fuel < 15 ? 'animate-flashing ' : ''],
+                [fuel > 0 && fuel < 15 ? 'text-red-400 animate-flashing' : ''],
               ]"
             />
           </div>
@@ -91,7 +91,7 @@ const gear = computed(() =>
             <Nitro
               :class="[
                 'w-3.5 h-3.5 text-hud-nitro',
-                [nitro > 0 && nitro < 15 ? 'animate-flashing ' : ''],
+                [nitro > 0 && nitro < 15 ? 'text-amber-400 animate-flashing' : ''],
               ]"
             />
           </div>
@@ -129,7 +129,7 @@ const gear = computed(() =>
           'w-4 h-4 text-hud-engine',
           [
             vehicle.engine > 0 && vehicle.engine / 10 < 30
-              ? 'animate-flashing'
+              ? 'text-red-400 animate-flashing'
               : '',
           ],
         ]"

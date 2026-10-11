@@ -232,13 +232,13 @@ const redCircumference = 2 * Math.PI * 105;
       <Doors
         :class="[
           'w-4 h-4 drop-shadow-light',
-          [vehicle.doors ? 'text-white' : 'text-white/50'],
+          [vehicle.doors ? 'text-white' : 'text-amber-400 animate-flashing'],
         ]"
       />
       <Seatbelt
         :class="[
           'w-3.5 h-6 drop-shadow-light',
-          [vehicle.seatbelt ? 'text-white' : 'text-white/50'],
+          [vehicle.seatbelt ? 'text-white' : 'text-red-400 animate-flashing'],
         ]"
       />
       <Engine
@@ -246,7 +246,7 @@ const redCircumference = 2 * Math.PI * 105;
           'w-5 h-5 drop-shadow-light',
           [
             vehicle.engine <= 300
-              ? 'text-white animate-flashing'
+              ? 'text-red-400 animate-flashing'
               : 'text-white/50',
           ],
         ]"
