@@ -5,7 +5,6 @@ import ChevronLeft from "@icons/ChevronLeft.vue";
 import VehicleMode1 from "@components/Vehicle/Mode1.vue";
 import VehicleMode2 from "@components/Vehicle/Mode2.vue";
 import VehicleMode3 from "@components/Vehicle/Mode3.vue";
-import VehicleMode4 from "@components/Vehicle/Mode4.vue";
 
 const settings = useSettingsStore();
 
@@ -20,7 +19,11 @@ const vehicle = {
   engine: 800,
 };
 
-const modeComponents = [VehicleMode1, VehicleMode2, VehicleMode3, VehicleMode4];
+const modeComponents = [
+  { style: 1, component: VehicleMode1 },
+  { style: 2, component: VehicleMode2 },
+  { style: 3, component: VehicleMode3 },
+];
 
 const select = (style) => {
   if (settings.modes.vehicle !== style) {
@@ -50,22 +53,22 @@ const select = (style) => {
       </div>
     </div>
     <div
-      v-for="(comp, index) in modeComponents"
-      :key="index"
+      v-for="mode in modeComponents"
+      :key="mode.style"
       :class="[
         'mt-2 rounded-md py-4 px-8 border transition-colors flex items-center justify-between gap-4',
-        settings.modes.vehicle == index + 1
+        settings.modes.vehicle == mode.style
           ? 'border-main bg-main/10'
           : 'border-white/15 hover:bg-white/5 hover:border-white/30 cursor-pointer',
       ]"
-      @click="select(index + 1)"
+      @click="select(mode.style)"
     >
       <div>
-        <h3 class="text-xl font-bold">Estilo {{ index + 1 }}</h3>
+        <h3 class="text-xl font-bold">Estilo {{ mode.style }}</h3>
         <p class="text-white/50">Clique para selecionar esse estilo</p>
       </div>
       <div class="flex items-center gap-4">
-        <component :is="comp" :vehicle="vehicle" />
+        <component :is="mode.component" :vehicle="vehicle" />
       </div>
     </div>
   </div>

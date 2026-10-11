@@ -8,12 +8,14 @@ import { theme } from "@stores/theme";
 import InfoMode1 from "@components/Info/Mode1.vue";
 import InfoMode2 from "@components/Info/Mode2.vue";
 import InfoMode3 from "@components/Info/Mode3.vue";
+import InfoMode4 from "@components/Info/Mode4.vue";
+import InfoMode5 from "@components/Info/Mode5.vue";
+import InfoMode6 from "@components/Info/Mode6.vue";
 import LocationMode1 from "@components/Location/Mode1.vue";
 import LocationMode2 from "@components/Location/Mode2.vue";
 import VehicleMode1 from "@components/Vehicle/Mode1.vue";
 import VehicleMode2 from "@components/Vehicle/Mode2.vue";
 import VehicleMode3 from "@components/Vehicle/Mode3.vue";
-import VehicleMode4 from "@components/Vehicle/Mode4.vue";
 import StatusMode1 from "@components/Status/Mode1.vue";
 import StatusMode2 from "@components/Status/Mode2.vue";
 import StatusMode3 from "@components/Status/Mode3.vue";
@@ -24,16 +26,6 @@ import StatusMode7 from "@components/Status/Mode7.vue";
 import StatusMode8 from "@components/Status/Mode8.vue";
 import StatusMode9 from "@components/Status/Mode9.vue";
 import StatusMode10 from "@components/Status/Mode10.vue";
-import StatusMode11 from "@components/Status/Mode11.vue";
-import StatusMode12 from "@components/Status/Mode12.vue";
-import StatusMode13 from "@components/Status/Mode13.vue";
-import StatusMode14 from "@components/Status/Mode14.vue";
-import StatusMode15 from "@components/Status/Mode15.vue";
-import StatusMode16 from "@components/Status/Mode16.vue";
-import StatusMode17 from "@components/Status/Mode17.vue";
-import StatusMode18 from "@components/Status/Mode18.vue";
-import StatusMode19 from "@components/Status/Mode19.vue";
-import StatusMode20 from "@components/Status/Mode20.vue";
 
 export const useSettingsStore = defineStore("settings", () => {
   const display = ref(false);
@@ -65,6 +57,12 @@ export const useSettingsStore = defineStore("settings", () => {
         return InfoMode2;
       case 3:
         return InfoMode3;
+      case 4:
+        return InfoMode4;
+      case 5:
+        return InfoMode5;
+      case 6:
+        return InfoMode6;
     }
   });
 
@@ -87,8 +85,6 @@ export const useSettingsStore = defineStore("settings", () => {
         return VehicleMode2;
       case 3:
         return VehicleMode3;
-      case 4:
-        return VehicleMode4;
     }
   });
 
@@ -115,26 +111,6 @@ export const useSettingsStore = defineStore("settings", () => {
         return StatusMode9;
       case 10:
         return StatusMode10;
-      case 11:
-        return StatusMode11;
-      case 12:
-        return StatusMode12;
-      case 13:
-        return StatusMode13;
-      case 14:
-        return StatusMode14;
-      case 15:
-        return StatusMode15;
-      case 16:
-        return StatusMode16;
-      case 17:
-        return StatusMode17;
-      case 18:
-        return StatusMode18;
-      case 19:
-        return StatusMode19;
-      case 20:
-        return StatusMode20;
     }
   });
 

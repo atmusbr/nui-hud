@@ -15,12 +15,14 @@ const value = computed(() => Math.max(0, Math.min(100, props.percentage)));
 <template>
   <Base :color="color">
     <div class="size-11 flex items-center justify-center">
-      <div class="rounded-lg border border-main size-11 p-0.5 transition-all">
+      <div
+        class="rounded-lg border border-main size-9 rotate-45 p-0.5 transition-all"
+      >
         <div
           class="rounded-[0.3125rem] bg-[#0E1013]/40 bg-gradient-to-br from-main/50 size-full overflow-hidden flex flex-col justify-end relative"
         >
           <div
-            class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 size-10 flex flex-col justify-end"
+            class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 size-10 -rotate-45 flex flex-col justify-end"
           >
             <div
               class="relative transition-all"

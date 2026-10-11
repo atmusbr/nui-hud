@@ -14,66 +14,68 @@ const clamped = computed(() => Math.min(Math.max(props.percentage, 0), 100));
 
 <template>
   <Base :color="color">
-    <svg class="w-11 h-11 overflow-visible" viewBox="0 0 40 40">
-      <rect
-        class="fill-black/50"
-        :x="(size - 33.15) / 2"
-        :y="(size - 33.15) / 2"
-        :width="33.15"
-        :height="33.15"
-        :rx="4.25"
-        :ry="4.25"
-      />
-      <rect
-        class="fill-main/30"
-        :x="(size - 33.15) / 2"
-        :y="(size - 33.15) / 2"
-        :width="33.15"
-        :height="33.15"
-        :rx="4.25"
-        :ry="4.25"
-      />
-      <rect
-        class="stroke-black/50"
-        fill="none"
-        :stroke-width="2"
-        stroke-miterlimit="10"
-        :x="1"
-        :y="1"
-        :width="38"
-        :height="38"
-        :rx="6"
-        :ry="6"
-        :stroke-dasharray="circumference"
-      />
-      <rect
-        class="stroke-main/30"
-        fill="none"
-        :stroke-width="2"
-        stroke-miterlimit="10"
-        :x="1"
-        :y="1"
-        :width="38"
-        :height="38"
-        :rx="6"
-        :ry="6"
-        :stroke-dasharray="circumference"
-      />
-      <rect
-        class="stroke-main"
-        fill="none"
-        :stroke-width="2"
-        stroke-miterlimit="10"
-        :x="1"
-        :y="1"
-        :width="38"
-        :height="38"
-        :rx="6"
-        :ry="6"
-        :stroke-dasharray="circumference"
-        :stroke-dashoffset="circumference * ((100 - clamped) / 100)"
-      />
-    </svg>
+    <div class="size-11 flex items-center justify-center">
+      <svg class="size-9 rotate-45 overflow-visible" viewBox="0 0 40 40">
+        <rect
+          class="fill-black/50"
+          :x="(size - 33.15) / 2"
+          :y="(size - 33.15) / 2"
+          :width="33.15"
+          :height="33.15"
+          :rx="4.25"
+          :ry="4.25"
+        />
+        <rect
+          class="fill-main/30"
+          :x="(size - 33.15) / 2"
+          :y="(size - 33.15) / 2"
+          :width="33.15"
+          :height="33.15"
+          :rx="4.25"
+          :ry="4.25"
+        />
+        <rect
+          class="stroke-black/50"
+          fill="none"
+          :stroke-width="2"
+          stroke-miterlimit="10"
+          :x="1"
+          :y="1"
+          :width="38"
+          :height="38"
+          :rx="6"
+          :ry="6"
+          :stroke-dasharray="circumference"
+        />
+        <rect
+          class="stroke-main/30"
+          fill="none"
+          :stroke-width="2"
+          stroke-miterlimit="10"
+          :x="1"
+          :y="1"
+          :width="38"
+          :height="38"
+          :rx="6"
+          :ry="6"
+          :stroke-dasharray="circumference"
+        />
+        <rect
+          class="stroke-main"
+          fill="none"
+          :stroke-width="2"
+          stroke-miterlimit="10"
+          :x="1"
+          :y="1"
+          :width="38"
+          :height="38"
+          :rx="6"
+          :ry="6"
+          :stroke-dasharray="circumference"
+          :stroke-dashoffset="circumference * ((100 - clamped) / 100)"
+        />
+      </svg>
+    </div>
     <component
       :is="icon"
       class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 drop-shadow-light"

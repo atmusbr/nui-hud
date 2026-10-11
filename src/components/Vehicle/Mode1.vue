@@ -36,7 +36,7 @@ watch(
 );
 
 const pad = computed(() =>
-  props.vehicle.speed >= 100 ? "" : props.vehicle.speed >= 10 ? "0" : "00",
+  displaySpeed.value >= 100 ? "" : displaySpeed.value >= 10 ? "0" : "00",
 );
 const gear = computed(() =>
   props.vehicle.speed === 0 || props.vehicle.gear === 0
@@ -192,7 +192,7 @@ const redCircumference = 2 * Math.PI * 105;
       :style="{ transform: `translate(-50%, -50%) rotate(${pointerAngle}deg)` }"
     />
     <div class="absolute left-1/2 -translate-x-1/2 top-[38%] text-center">
-      <p class="text-5xl font-semibold font-rajdhani drop-shadow-light">
+      <p class="w-32 text-center text-5xl font-semibold font-rajdhani tabular-nums whitespace-nowrap drop-shadow-light">
         <span class="text-white/50">{{ pad }}</span>
         <span>{{ displaySpeed }}</span>
       </p>

@@ -257,13 +257,13 @@ onMounted(() => {
   const vehicleMode = localStorage.getItem("hud-vehicle-mode");
 
   if (infoMode)
-    settings.modes.info = ["1", "2", "3"].includes(infoMode) ? parseInt(infoMode) : 1;
+    settings.modes.info = ["1", "2", "3", "4", "5", "6"].includes(infoMode) ? parseInt(infoMode) : 1;
   if (iconMode)
     settings.modes.icon = ["fill", "line"].includes(iconMode) ? iconMode : "fill";
   if (statusMode)
-    settings.modes.status = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"].includes(statusMode) ? parseInt(statusMode) : 1;
+    settings.modes.status = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(statusMode) ? parseInt(statusMode) : 1;
   if (vehicleMode)
-    settings.modes.vehicle = ["1", "2", "3", "4"].includes(vehicleMode) ? parseInt(vehicleMode) : 1;
+    settings.modes.vehicle = ["1", "2", "3"].includes(vehicleMode) ? parseInt(vehicleMode) : 1;
 });
 </script>
 

@@ -1,9 +1,9 @@
 <script setup>
 import { useSettingsStore } from "@stores/settings";
 import StatusMode1 from "@components/Status/Mode1.vue";
+import StatusMode3 from "@components/Status/Mode3.vue";
 import StatusMode5 from "@components/Status/Mode5.vue";
-import StatusMode9 from "@components/Status/Mode9.vue";
-import StatusMode13 from "@components/Status/Mode13.vue";
+import StatusMode7 from "@components/Status/Mode7.vue";
 import HealthFill from "@icons/HealthFill.vue";
 import ArmorFill from "@icons/ArmorFill.vue";
 import HungerFill from "@icons/HungerFill.vue";
@@ -37,7 +37,7 @@ const row = [...base, ...base];
     <p class="text-white/50">Selecione o estilo da barra de status</p>
     <div class="mt-4 flex-1 overflow-hidden effect-at-middle relative">
       <div
-        class="-rotate-3 h-full flex flex-col items-center justify-center gap-4"
+        class="-rotate-3 h-full flex flex-col items-center justify-center gap-3"
       >
         <div
           class="relative w-full flex items-center gap-[1.45rem] animate-statusbar1"
@@ -53,7 +53,7 @@ const row = [...base, ...base];
         <div
           class="relative w-full flex items-center gap-[1.45rem] animate-statusbar2"
         >
-          <StatusMode5
+          <StatusMode3
             v-for="(item, i) in row"
             :key="i"
             :icon="item.icon"
@@ -64,7 +64,7 @@ const row = [...base, ...base];
         <div
           class="relative w-full flex items-center gap-[1.45rem] animate-statusbar3"
         >
-          <StatusMode9
+          <StatusMode5
             v-for="(item, i) in row"
             :key="i"
             :icon="item.icon"
@@ -75,7 +75,7 @@ const row = [...base, ...base];
         <div
           class="relative w-full flex items-center gap-[1.45rem] animate-statusbar2"
         >
-          <StatusMode13
+          <StatusMode7
             v-for="(item, i) in row"
             :key="i"
             :icon="item.icon"

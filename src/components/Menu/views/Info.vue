@@ -4,6 +4,9 @@ import { theme } from "@stores/theme";
 import InfoMode1 from "@components/Info/Mode1.vue";
 import InfoMode2 from "@components/Info/Mode2.vue";
 import InfoMode3 from "@components/Info/Mode3.vue";
+import InfoMode4 from "@components/Info/Mode4.vue";
+import InfoMode5 from "@components/Info/Mode5.vue";
+import InfoMode6 from "@components/Info/Mode6.vue";
 import ChevronLeft from "@icons/ChevronLeft.vue";
 import GemstoneFill from "@icons/GemstoneFill.vue";
 import GemstoneLine from "@icons/GemstoneLine.vue";
@@ -18,7 +21,14 @@ import RadioLine from "@icons/RadioLine.vue";
 
 const settings = useSettingsStore();
 
-const modeComponents = [InfoMode1, InfoMode2, InfoMode3];
+const modeComponents = [
+  { style: 1, component: InfoMode1 },
+  { style: 2, component: InfoMode2 },
+  { style: 3, component: InfoMode3 },
+  { style: 4, component: InfoMode4 },
+  { style: 5, component: InfoMode5 },
+  { style: 6, component: InfoMode6 },
+];
 
 const iconMap = {
   Gemstone: { fill: GemstoneFill, line: GemstoneLine },
@@ -63,33 +73,33 @@ const select = (style) => {
       </div>
     </div>
     <div
-      v-for="(comp, index) in modeComponents"
-      :key="index"
+      v-for="mode in modeComponents"
+      :key="mode.style"
       :class="[
         'mt-2 rounded-md py-4 px-8 border transition-colors flex items-center justify-between gap-4',
-        settings.modes.info == index + 1
+        settings.modes.info == mode.style
           ? 'border-main bg-main/10'
           : 'border-white/15 hover:bg-white/5 hover:border-white/30 cursor-pointer',
       ]"
-      @click="select(index + 1)"
+      @click="select(mode.style)"
     >
       <div>
-        <h3 class="text-xl font-bold">Estilo {{ index + 1 }}</h3>
+        <h3 class="text-xl font-bold">Estilo {{ mode.style }}</h3>
         <p class="text-white/50">Clique para selecionar esse estilo</p>
       </div>
       <div class="flex items-center gap-4">
-        <component :is="comp" :icon="icon('Gemstone')" text="123.456" />
-        <component :is="comp" :icon="icon('Players')" text="123" />
-        <component :is="comp" :icon="icon('User')" text="1234" />
+        <component :is="mode.component" :icon="icon('Gemstone')" text="123.456" />
+        <component :is="mode.component" :icon="icon('Players')" text="123" />
+        <component :is="mode.component" :icon="icon('User')" text="1234" />
         <component
-          :is="comp"
+          :is="mode.component"
           :icon="icon('Microphone')"
           icon-lg
           title="Microfone"
           text="Normal"
         />
         <component
-          :is="comp"
+          :is="mode.component"
           :icon="icon('Radio')"
           icon-lg
           title="Rádio"

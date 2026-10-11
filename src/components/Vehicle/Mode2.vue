@@ -34,7 +34,7 @@ watch(
 );
 
 const pad = computed(() =>
-  props.vehicle.speed >= 100 ? "" : props.vehicle.speed >= 10 ? "0" : "00",
+  displaySpeed.value >= 100 ? "" : displaySpeed.value >= 10 ? "0" : "00",
 );
 const rpm = computed(() =>
   Math.min(Math.max((props.vehicle.rpm / 10) * 100 * 10, 0), 100),
@@ -62,7 +62,7 @@ const gear = computed(() =>
           >
             {{ gear || "N" }}
           </div>
-          <p class="text-4xl font-semibold">
+          <p class="w-[5.25rem] text-right text-4xl font-semibold tabular-nums whitespace-nowrap">
             <span class="text-white/50">{{ pad }}</span>
             <span>{{ displaySpeed }}</span>
           </p>
