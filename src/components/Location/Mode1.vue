@@ -1,11 +1,11 @@
 <script setup>
 import { computed } from "vue";
-import { useInfoStore } from "@stores/info";
+import { useHudPreview } from "@composables/useHudPreview";
 import { useSettingsStore } from "@stores/settings";
 import LocationFill from "@icons/LocationFill.vue";
 import LocationLine from "@icons/LocationLine.vue";
 
-const info = useInfoStore();
+const { info } = useHudPreview();
 const settings = useSettingsStore();
 
 const icon = computed(() =>

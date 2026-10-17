@@ -4,6 +4,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        dealer: [
+          "Dealer",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
         sans: [
           "Manrope",
           "ui-sans-serif",
@@ -36,6 +42,7 @@ export default {
         "hud-engine": "rgb(var(--hud-engine))",
         "hud-health": "rgb(var(--hud-health))",
         "hud-armor": "rgb(var(--hud-armor))",
+        "hud-stamina": "rgb(var(--hud-stamina))",
         "hud-hunger": "rgb(var(--hud-hunger))",
         "hud-thirst": "rgb(var(--hud-thirst))",
         "hud-oxygen": "rgb(var(--hud-oxygen))",
@@ -52,6 +59,9 @@ export default {
         "accept-background": "rgb(var(--accept-background))",
         "reject-letter": "rgb(var(--reject-letter))",
         "reject-background": "rgb(var(--reject-background))",
+      },
+      fontSize: {
+        "2xs": "0.625rem",
       },
       borderWidth: {
         DEFAULT: "0.0625rem",

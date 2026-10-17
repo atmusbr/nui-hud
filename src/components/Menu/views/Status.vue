@@ -77,26 +77,31 @@ const select = (style) => {
       theme.grayscale ? 'scrollbar-custom-grayscale' : 'scrollbar-custom',
     ]"
   >
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-3 border-b border-white/10 pb-3">
       <button
-        class="size-8 text-white/50 hover:text-white transition-colors"
+        class="flex size-7 shrink-0 items-center justify-center rounded-md text-white/40 transition-colors hover:bg-white/5 hover:text-white"
         @click="settings.menu.option = ''"
       >
-        <ChevronLeft class="size-7" />
+        <ChevronLeft class="size-6" />
       </button>
-      <div>
-        <h2 class="text-2xl font-bold">Status</h2>
-        <p class="text-white/50">Selecione o estilo do status</p>
+      <div class="min-w-0">
+        <h2 class="text-xl font-semibold leading-tight tracking-tight">Status</h2>
+        <p class="mt-0.5 text-sm text-white/45">Selecione o estilo do status</p>
       </div>
     </div>
     <div
       v-for="mode in modeComponents"
       :key="mode.style"
+      role="button"
+      tabindex="0"
+      :aria-pressed="settings.modes.status === mode.style"
+      @keydown.enter="select(mode.style)"
+      @keydown.space.prevent="select(mode.style)"
       :class="[
-        'mt-2 rounded-md py-4 px-8 border transition-colors flex items-center justify-between gap-4',
+        'rounded-xl border bg-white/[.02] px-5 py-4 transition-colors flex items-center justify-between gap-4',
         settings.modes.status == mode.style
           ? 'border-main bg-main/10'
-          : 'border-white/15 hover:bg-white/5 hover:border-white/30 cursor-pointer',
+          : 'border-white/10 hover:bg-white/[.045] hover:border-white/15 cursor-pointer',
       ]"
       @click="select(mode.style)"
     >
@@ -104,7 +109,7 @@ const select = (style) => {
         <h3 class="text-xl font-bold">Estilo {{ mode.style }}</h3>
         <p class="text-white/50">Clique para selecionar esse estilo</p>
       </div>
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center justify-end gap-4">
         <component
           :is="mode.component"
           :icon="icon('Health')"

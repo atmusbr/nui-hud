@@ -49,26 +49,26 @@ const select = (style) => {
       theme.grayscale ? 'scrollbar-custom-grayscale' : 'scrollbar-custom',
     ]"
   >
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-3 border-b border-white/10 pb-3">
       <button
-        class="size-8 text-white/50 hover:text-white transition-colors"
+        class="flex size-7 shrink-0 items-center justify-center rounded-md text-white/40 transition-colors hover:bg-white/5 hover:text-white"
         @click="settings.menu.option = ''"
       >
-        <ChevronLeft class="size-7" />
+        <ChevronLeft class="size-6" />
       </button>
-      <div>
-        <h2 class="text-2xl font-bold">Tipo de ícones</h2>
-        <p class="text-white/50">Selecione o estilo dos ícones</p>
+      <div class="min-w-0">
+        <h2 class="text-xl font-semibold leading-tight tracking-tight">Tipo de ícones</h2>
+        <p class="mt-0.5 text-sm text-white/45">Selecione o estilo dos ícones</p>
       </div>
     </div>
     <div
       v-for="(style, index) in styles"
       :key="index"
       :class="[
-        'mt-2 rounded-md py-4 px-8 border transition-colors flex items-center justify-between gap-4',
+        'rounded-xl border bg-white/[.02] px-5 py-4 transition-colors flex items-center justify-between gap-4',
         settings.modes.icon == style
           ? 'border-main bg-main/10'
-          : 'border-white/15 hover:bg-white/5 hover:border-white/30 cursor-pointer',
+          : 'border-white/10 hover:bg-white/[.045] hover:border-white/15 cursor-pointer',
       ]"
       @click="select(style)"
     >

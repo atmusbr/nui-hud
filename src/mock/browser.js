@@ -1,7 +1,7 @@
 import { isEnvBrowser } from "@utils/misc";
 
 if (import.meta.env.DEV && isEnvBrowser()) {
-  const THEME_URL = "https://cdn.atmus.dev.br/theme.json";
+  const THEME_URL = "https://cdn.atmus.dev.br/theme-creative.json";
   const BACKGROUND_URL = "https://cdn.atmus.dev.br/background.jpg";
   const FAVICON_URL = "https://cdn.atmus.dev.br/favicon.png";
 
@@ -86,11 +86,20 @@ if (import.meta.env.DEV && isEnvBrowser()) {
   const send = (Action, Payload) =>
     window.postMessage({ Action, Payload }, "*");
 
+  const previewMenu = document.createElement("button");
+  previewMenu.type = "button";
+  previewMenu.textContent = "Personalizar HUD";
+  previewMenu.style.cssText =
+    "position:fixed;top:12px;left:12px;z-index:11000;padding:8px 12px;border-radius:6px;background:#171321;color:white;font:12px sans-serif;cursor:pointer";
+  previewMenu.addEventListener("click", () => send("Menu", true));
+  document.body.appendChild(previewMenu);
+
   window.nui = {
     send,
     body: (v = true) => send("Body", v),
     health: (v) => send("Health", v),
     armor: (v) => send("Armour", v),
+    stamina: (v) => send("Stamina", v),
     hunger: (v) => send("Hunger", v),
     thirst: (v) => send("Thirst", v),
     oxygen: (v) => send("Oxygen", typeof v === "number" ? v : null),
@@ -143,7 +152,13 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     video: (code) => send("Video", code),
     videoHide: () => send("Video", null),
     weapons: (name, current, stored) =>
-      send("Weapons", { Name: name, Current: current, Stored: stored }),
+      send("Weapons", {
+        Name: name,
+        Image: name,
+        Current: current,
+        Clip: 12,
+        Stored: stored,
+      }),
     weaponsHide: () => send("Weapons", null),
     request: (title = "Solicitação", message = "Deseja aceitar?") =>
       send("Request", { Title: title, Message: message }),
@@ -153,13 +168,82 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     hoverfy: (title = "Interagir", key = "E", legend = "Pressione para usar") =>
       send("Hoverfy", { Title: title, Key: key, Legend: legend }),
     hoverfyHide: () => send("Hoverfy", null),
+    radarOpen: () => send("Open"),
+    radarClose: () => send("Close"),
+    radarTop: (plate, vehicle, speed) => send("Top", [plate, vehicle, speed]),
+    radarBottom: (plate, vehicle, speed) =>
+      send("Bottom", [plate, vehicle, speed]),
+    heading: (v) => send("Heading", v),
+    radar: (payload) => send("Radar", payload),
+    editorEmpty: () => {
+      send("Body", false);
+      send("Vehicle", false);
+      send("Close");
+      send("Health", 0);
+      send("Armour", 0);
+      send("Stamina", 100);
+      send("Oxygen", null);
+      send("Stress", 0);
+      send("Luck", 0);
+      send("Dexterity", 0);
+      send("Repose", [0, 0]);
+      send("Weapons", null);
+      send("Shortcuts", null);
+      send("Domination", null);
+      send("Frequency", null);
+      send("Safezone", false);
+      send("Menu", true);
+    },
+    editorLiveUpdate: () => {
+      send("Body", true);
+      send("Health", 37);
+      send("Clock", [18, 42]);
+      send("Road", "Rua atualizada durante a edição");
+      send("Crossing", "Dados reais preservados");
+    },
   };
+
+  for (const [index, label, action] of [
+    [0, "Testar editor sem dados", "editorEmpty"],
+    [1, "Atualizar dados reais", "editorLiveUpdate"],
+  ]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.style.cssText =
+      previewMenu.style.cssText + ";left:" + (155 + index * 170) + "px";
+    button.addEventListener("click", () => window.nui[action]());
+    document.body.appendChild(button);
+  }
 
   const seed = () => {
     send("Body", true);
+    send("Open");
+    send("Top", ["ABC1D23", "Sultan RS", 142]);
+    send("Bottom", ["XYZ9K88", "Comet S2", 97]);
     send("VoiceState", false);
     send("Health", 85);
     send("Armour", 60);
+    send("Stamina", 45);
+    send("Heading", 45);
+    send("Radar", {
+      Visible: true,
+      Locked: false,
+      Position: "Front",
+      Plate: "ABC1D23",
+      Model: "Sultan",
+      Class: "Esportivo",
+      Speed: 112,
+      Owner: "João Silva",
+    });
+    send("Radar", {
+      Position: "Back",
+      Plate: "XYZ9K88",
+      Model: "Blista",
+      Class: "Compacto",
+      Speed: 54,
+      Owner: false,
+    });
     send("Hunger", 75);
     send("Thirst", 50);
     send("Stress", 15);

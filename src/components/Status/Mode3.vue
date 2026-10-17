@@ -1,6 +1,5 @@
 <script setup>
 import { computed, useId } from "vue";
-import { theme } from "@stores/theme";
 import { useSettingsStore } from "@stores/settings";
 import Base from "./Base.vue";
 import LiquidFill from "./LiquidFill.vue";
@@ -55,7 +54,7 @@ const HEX_NORM =
       }"
     />
     <p
-      v-if="theme.percentage"
+      v-if="settings.showPercentage"
       class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-semibold drop-shadow-light"
     >
       {{ Math.floor(clamped) }}%

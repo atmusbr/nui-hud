@@ -1,13 +1,14 @@
 <script setup>
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
-import { toasts } from "@stores/notifications";
+import { useHudPreview } from "@composables/useHudPreview";
 import SkullFill from "@icons/SkullFill.vue";
 import SkullLine from "@icons/SkullLine.vue";
 import DeathFill from "@icons/DeathFill.vue";
 import DeathLine from "@icons/DeathLine.vue";
 
 const settings = useSettingsStore();
+const { killfeed: toasts } = useHudPreview();
 </script>
 
 <template>

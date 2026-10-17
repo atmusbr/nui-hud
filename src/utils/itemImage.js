@@ -1,8 +1,11 @@
+import isBrowser from "./isBrowser";
+
 /**
- * Caminho da imagem (webp) de um item, servida pelo CDN da Hype.
+ * Caminho da imagem de um item, seguindo o resource `inventory`.
  * @param {string|number} index
  * @returns {string}
  */
 export default function itemImage(index) {
-  return `https://cdn.hyperoleplay.com/nn/inventory/images/${index}.webp`;
+  if (isBrowser()) return `https://cdn.atmus.dev.br/inventory/${index}.webp`;
+  return `nui://vrp/config/inventory/${index}.webp`;
 }

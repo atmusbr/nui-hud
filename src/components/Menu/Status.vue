@@ -30,12 +30,12 @@ const row = [...base, ...base];
 
 <template>
   <div
-    class="border border-white/15 rounded-lg p-6 flex flex-col items-stretch hover:bg-white/5 transition-colors cursor-pointer"
+    class="group flex cursor-pointer flex-col items-stretch rounded-xl border border-white/10 bg-white/[.02] p-4 transition-colors hover:border-white/15 hover:bg-white/[.045] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main/60"
     @click="settings.menu.option = 'status'"
   >
-    <h2 class="text-2xl font-bold">Barra de status</h2>
-    <p class="text-white/50">Selecione o estilo da barra de status</p>
-    <div class="mt-4 flex-1 overflow-hidden effect-at-middle relative">
+    <h2 class="text-xl font-semibold leading-tight tracking-tight">Barra de status</h2>
+    <p class="mt-1 text-[13px] text-white/45">Selecione o estilo da barra de status</p>
+    <div class="relative mt-3 flex-1 overflow-hidden effect-at-middle">
       <div
         class="-rotate-3 h-full flex flex-col items-center justify-center gap-3"
       >

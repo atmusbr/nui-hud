@@ -1,11 +1,13 @@
 <script setup>
 import { computed, watch } from "vue";
 import { useProgressStore } from "@stores/progress";
+import { useHudPreview } from "@composables/useHudPreview";
 import itemImage from "@/utils/itemImage";
 
-const progress = useProgressStore();
+const liveProgress = useProgressStore();
+const { progress } = useHudPreview();
 
-const barPct = computed(() => Math.min(100, Math.max(0, progress.percentage)));
+const barPct = computed(() => Math.min(100, Math.max(0, progress.value.percentage)));
 
 const SEG = 11;
 const center = (SEG - 1) / 2;
@@ -18,10 +20,10 @@ const segFill = (i) => {
 };
 
 watch(
-  () => progress.percentage,
+  () => liveProgress.percentage,
   (value) => {
     /*if (value <= 0) progress.display = false;
-    else */ if (value > 0 && value <= 100) progress.display = true;
+    else */ if (value > 0 && value <= 100) liveProgress.display = true;
 
     // if (value > 100) {
     //   progress.display = false;

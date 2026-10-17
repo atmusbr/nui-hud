@@ -4,6 +4,7 @@ import { ref, computed } from "vue";
 export const useInfoStore = defineStore("info", () => {
   const health = ref(0);
   const armor = ref(0);
+  const stamina = ref(100);
   const hunger = ref(0);
   const thirst = ref(0);
   const oxygen = ref({ display: false, value: 0 });
@@ -23,7 +24,8 @@ export const useInfoStore = defineStore("info", () => {
   const weapon = ref({
     display: false,
     name: "",
-    ammo: { current: 0, stored: 0 },
+    image: null,
+    ammo: { current: 0, clip: 0, stored: 0 },
   });
   const location = ref({ top: "", bottom: "" });
 
@@ -50,6 +52,7 @@ export const useInfoStore = defineStore("info", () => {
   return {
     health,
     armor,
+    stamina,
     hunger,
     thirst,
     oxygen,

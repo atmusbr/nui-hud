@@ -1,10 +1,10 @@
 <script setup>
-import { useSettingsStore } from "@stores/settings";
+import { useHudPreview } from "@composables/useHudPreview";
 import { theme } from "@stores/theme";
 import useColors from "@utils/useColors";
 const { hexToRgb, luminance, darkenColor } = useColors;
 
-const settings = useSettingsStore();
+const { domination } = useHudPreview();
 
 const groupName = (key) => theme.value.groups[key]?.Name ?? key;
 
@@ -38,15 +38,15 @@ const barColor = (key) => {
 };
 
 const percentage = (value) =>
-  settings.domination.max <= 0
+  domination.value.max <= 0
     ? 0
-    : Math.min(100, Math.max(0, (value / settings.domination.max) * 100));
+    : Math.min(100, Math.max(0, (value / domination.value.max) * 100));
 </script>
 
 <template>
   <div class="space-y-1.5">
     <div
-      v-for="(value, key) in settings.domination.list"
+      v-for="(value, key) in domination.list"
       :key="key"
       class="bg-main w-52 rounded overflow-hidden"
       :style="{ '--main': hashColor(key).join(' ') }"

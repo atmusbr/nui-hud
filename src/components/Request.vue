@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
     class="absolute bottom-16 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4"
   >
     <div
-      class="w-[30rem] p-6 rounded-lg text-center bg-default overflow-hidden relative"
+      class="w-[30rem] max-w-[calc(100vw-5rem)] p-6 rounded-lg text-center bg-default overflow-hidden relative"
     >
       <div
         class="absolute top-0 left-0 w-full h-full z-0 pointer-events-none opacity-50"
@@ -68,9 +68,9 @@ onBeforeUnmount(() => {
           "
         ></div>
       </div>
-      <h1 class="text-xl px-2 font-semibold relative">{{ store.request.title }}</h1>
+      <h1 class="relative break-words px-2 text-xl font-semibold leading-tight">{{ store.request.title }}</h1>
       <p
-        class="text-white/70 text-sm mt-2 px-4 relative"
+        class="relative mt-3 break-words px-2 text-sm leading-relaxed text-white/70"
         v-html="store.request.message"
       ></p>
       <div class="flex items-center gap-4 mt-6 relative font-medium">

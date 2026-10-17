@@ -10,12 +10,10 @@ import registerTheme from "@utils/registerTheme";
 import { notifications } from "@stores/notifications";
 
 import VoiceState from "@components/VoiceState.vue";
-import Logo from "@components/Logo.vue";
 import Menu from "@components/Menu/index.vue";
 import Hud from "@components/Hud/index.vue";
 import Statusbar from "@components/Statusbar.vue";
 import Radio from "@components/Radio.vue";
-import Domination from "@components/Domination.vue";
 import Progress from "@components/Progress.vue";
 import Safezone from "@components/Safezone.vue";
 import Video from "@components/Video.vue";
@@ -23,16 +21,26 @@ import Request from "@components/Request.vue";
 import Hoverfy from "@components/Hoverfy.vue";
 import Blood from "@components/Blood.vue";
 import Shortcuts from "@components/Shortcuts.vue";
+import Radar from "@components/Radar.vue";
+import Heading from "@components/Heading.vue";
+import Logo from "@components/Logo.vue";
+import Movable from "@components/Movable.vue";
+import LayoutEditor from "@components/LayoutEditor.vue";
+import { useCustomizationStore } from "@stores/customization";
+import { useHudPreview } from "@composables/useHudPreview";
 
 const info = useInfoStore();
 const vehicle = useVehicleStore();
 const progress = useProgressStore();
 const settings = useSettingsStore();
+const custom = useCustomizationStore();
+const { info: editorInfo, vehicle: displayedVehicle, progress: editorProgress, shortcuts: editorShortcuts } = useHudPreview();
 
 useNuiEvent("Body", (e) => typeof e === "boolean" ? (settings.display = e) : null);
 useNuiEvent("VoiceState", (e) => typeof e === "boolean" ? (settings.voiceState = e) : null);
 useNuiEvent("Health", (e) => typeof e === "number" ? (info.health = e) : null);
 useNuiEvent("Armour", (e) => (typeof e === "number" ? (info.armor = e) : null));
+useNuiEvent("Stamina", (e) => typeof e === "number" ? (info.stamina = e) : null);
 useNuiEvent("Hunger", (e) => typeof e === "number" ? (info.hunger = e) : null);
 useNuiEvent("Thirst", (e) => typeof e === "number" ? (info.thirst = e) : null);
 useNuiEvent("Oxygen", (e) => {
@@ -85,18 +93,16 @@ useNuiEvent("Rpm", (e) => (typeof e === "number" ? (vehicle.rpm = e) : null));
 useNuiEvent("Seatbelt", (e) => typeof e === "boolean" ? (vehicle.seatbelt = e) : null);
 useNuiEvent("Map", (e) => (typeof e === "boolean" ? (settings.map = e) : null));
 useNuiEvent("Weapons", (e) => {
-  if (
-    !e ||
-    typeof e !== "object" ||
-    !e.Name ||
-    e.Current === undefined ||
-    e.Stored === undefined
-  )
-    return void (info.weapon.display = false);
-  const { Name, Current, Stored } = e;
+  if (!e || typeof e !== "object" || !e.Name || e.Current === undefined || e.Stored === undefined) {
+    info.weapon = { display: false, name: "", image: null, ammo: { current: 0, clip: 0, stored: 0 } };
+    return;
+  }
+  const { Name, Image, Current, Clip, Stored } = e;
   info.weapon.display = true;
   info.weapon.name = Name;
+  info.weapon.image = Image || null;
   info.weapon.ammo.current = Current;
+  info.weapon.ammo.clip = Clip || 0;
   info.weapon.ammo.stored = Stored;
 });
 useNuiEvent("Video", (e) => {
@@ -234,6 +240,7 @@ onMounted(() => {
     "hud-engine": { rgb: true, default: "#ff4c55" },
     "hud-health": { rgb: true, default: "#76B984" },
     "hud-armor": { rgb: true, default: "#A66FED" },
+    "hud-stamina": { rgb: true, default: "#ECD960" },
     "hud-hunger": { rgb: true, default: "#F4B266" },
     "hud-thirst": { rgb: true, default: "#7FC8F8" },
     "hud-oxygen": { rgb: true, default: "#38F8F8" },
@@ -249,7 +256,7 @@ onMounted(() => {
     "accept-background": { rgb: true, default: "#3fa466" },
     "reject-letter": { rgb: true, default: "#ffe8e8" },
     "reject-background": { rgb: true, default: "#ad4443" },
-  });
+  }).then(() => custom.captureTheme());
 
   const infoMode = localStorage.getItem("hud-info-mode");
   const iconMode = localStorage.getItem("hud-icon-mode");
@@ -257,11 +264,11 @@ onMounted(() => {
   const vehicleMode = localStorage.getItem("hud-vehicle-mode");
 
   if (infoMode)
-    settings.modes.info = ["1", "2", "3", "4", "5", "6"].includes(infoMode) ? parseInt(infoMode) : 1;
+    settings.modes.info = Array.from({ length: 10 }, (_, i) => String(i + 1)).includes(infoMode) ? parseInt(infoMode) : 1;
   if (iconMode)
     settings.modes.icon = ["fill", "line"].includes(iconMode) ? iconMode : "fill";
   if (statusMode)
-    settings.modes.status = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].includes(statusMode) ? parseInt(statusMode) : 1;
+    settings.modes.status = Array.from({ length: 10 }, (_, i) => String(i + 1)).includes(statusMode) ? parseInt(statusMode) : 1;
   if (vehicleMode)
     settings.modes.vehicle = ["1", "2", "3"].includes(vehicleMode) ? parseInt(vehicleMode) : 1;
 });
@@ -270,65 +277,62 @@ onMounted(() => {
 <template>
   <div class="size-full flex items-center justify-center">
     <Blood />
+    <Logo />
+    <Transition name="fade-top" appear>
+      <Movable v-if="settings.display || custom.editing" v-show="custom.compass || custom.editing" name="compass" :key="0" class="absolute top-0 left-1/2 -translate-x-1/2">
+        <Heading />
+      </Movable>
+    </Transition>
+    <Radar />
     <Transition name="fade">
       <VoiceState v-if="settings.voiceState" :key="0" />
     </Transition>
-    <Logo />
     <Transition name="fade-right" appear>
-      <div
-        v-if="settings.display"
-        :key="0"
-        class="absolute bottom-10 right-10 flex flex-col items-end gap-8"
-      >
+      <div v-if="settings.display || custom.editing" :key="0" class="pointer-events-none absolute inset-0">
+        <Movable v-if="displayedVehicle.display" name="vehicle" class="absolute bottom-[8.75rem] right-10">
         <Transition name="fade-right" mode="out-in" appear>
-          <component
-            :is="settings.vehicle"
-            v-if="vehicle.display"
-            :key="0"
-            :vehicle="vehicle"
-          />
+          <component :is="settings.vehicle" v-if="displayedVehicle.display" :key="0" :vehicle="displayedVehicle" />
         </Transition>
-        <Statusbar />
+        </Movable>
+        <Movable name="status" class="absolute bottom-10 right-10"><Statusbar /></Movable>
       </div>
     </Transition>
-    <Menu />
+    <Menu v-show="!custom.editing" />
+    <LayoutEditor />
     <Transition name="fade-right" appear>
-      <Hud v-if="settings.display" :key="0" />
+      <Hud v-if="settings.display || custom.editing" :key="0" />
     </Transition>
     <Transition name="fade-left" appear>
-      <div
-        v-if="settings.display"
-        :key="0"
-        class="absolute flex flex-col items-start gap-4 transition-all"
-        :style="{
-          left: '55px',
-          bottom: (vehicle.display || settings.map ? 285 : 55) + 'px',
-        }"
-      >
-        <Transition name="fade-left" appear>
-          <Radio v-if="info.radioList.length > 0" :key="0" />
-        </Transition>
-        <Transition name="fade-left" appear>
-          <Domination v-if="settings.domination.display" :key="0" />
-        </Transition>
-        <component :is="settings.location" class="drop-shadow-light" />
-      </div>
+      <Movable v-if="settings.display || custom.editing" name="radio" :key="0" class="absolute" :style="{
+        left: '2.5rem',
+        bottom: vehicle.display || settings.map ? '365px' : '7.5rem',
+      }">
+        <Radio v-if="editorInfo.radioList.length > 0" />
+      </Movable>
     </Transition>
-    <TransitionGroup
-      name="fade-bottom-absolute"
-      tag="div"
-      class="absolute bottom-10 left-0 w-full flex flex-col items-center justify-center gap-4"
-    >
-      <Progress
-        v-if="settings.display && progress.display && progress.percentage <= 100"
-        :key="0"
-      />
-      <Safezone v-if="settings.display && info.safezone" :key="1" />
-      <Shortcuts
-        v-if="settings.display && settings.shortcuts.display"
-        :key="2"
-      />
-    </TransitionGroup>
+    <Transition name="fade-left" appear>
+      <Movable v-if="settings.display || custom.editing" name="location" :key="0" class="absolute" :style="{
+        left: '2.5rem',
+        bottom: vehicle.display || settings.map ? '285px' : '2.5rem',
+      }">
+        <component :is="settings.location" class="drop-shadow-light" />
+      </Movable>
+    </Transition>
+    <Transition name="fade-bottom" appear>
+      <Movable v-if="(settings.display || custom.editing) && editorProgress.display && editorProgress.percentage <= 100" name="progress" class="absolute bottom-40 left-1/2 w-max max-w-[90vw] -translate-x-1/2">
+        <Progress />
+      </Movable>
+    </Transition>
+    <Transition name="fade-bottom" appear>
+      <Movable v-if="(settings.display || custom.editing) && editorInfo.safezone" name="safezone" class="absolute bottom-24 left-1/2 w-max max-w-[90vw] -translate-x-1/2">
+        <Safezone />
+      </Movable>
+    </Transition>
+    <Transition name="fade-bottom" appear>
+      <Movable v-if="(settings.display || custom.editing) && editorShortcuts.display" name="shortcuts" class="absolute bottom-10 left-1/2 w-max max-w-[90vw] -translate-x-1/2">
+        <Shortcuts />
+      </Movable>
+    </Transition>
     <Video />
     <Transition name="fade-bottom" appear>
       <Request v-if="settings.request.display" :key="0" />

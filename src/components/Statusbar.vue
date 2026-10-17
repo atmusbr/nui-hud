@@ -1,6 +1,7 @@
 <script setup>
-import { useInfoStore } from "@stores/info";
+import { useHudPreview } from "@composables/useHudPreview";
 import { useSettingsStore } from "@stores/settings";
+import { useCustomizationStore } from "@stores/customization";
 import HealthFill from "@icons/HealthFill.vue";
 import HealthLine from "@icons/HealthLine.vue";
 import ArmorFill from "@icons/ArmorFill.vue";
@@ -19,9 +20,11 @@ import DexterityFill from "@icons/DexterityFill.vue";
 import DexterityLine from "@icons/DexterityLine.vue";
 import ReposeFill from "@icons/ReposeFill.vue";
 import ReposeLine from "@icons/ReposeLine.vue";
+import Stamina from "@icons/Stamina.vue";
 
-const info = useInfoStore();
+const { info } = useHudPreview();
 const settings = useSettingsStore();
+const custom = useCustomizationStore();
 
 const icons = {
   Health: { fill: HealthFill, line: HealthLine },
@@ -33,6 +36,7 @@ const icons = {
   Luck: { fill: LuckFill, line: LuckLine },
   Dexterity: { fill: DexterityFill, line: DexterityLine },
   Repose: { fill: ReposeFill, line: ReposeLine },
+  Stamina: { fill: Stamina, line: Stamina },
 };
 
 const icon = (name) =>
@@ -44,7 +48,14 @@ const icon = (name) =>
 </script>
 
 <template>
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-3.5" :class="custom.statusOrientation === 'vertical' ? 'flex-col' : 'flex-row'">
+    <component
+      v-if="info.stamina < 100"
+      :is="settings.status"
+      :icon="icon('Stamina')"
+      color="stamina"
+      :percentage="info.stamina"
+    />
     <component
       :is="settings.status"
       :icon="icon('Health')"

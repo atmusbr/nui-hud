@@ -1,6 +1,5 @@
 <script setup>
 import { computed } from "vue";
-import { theme } from "@stores/theme";
 import { useSettingsStore } from "@stores/settings";
 import Base from "./Base.vue";
 
@@ -84,7 +83,7 @@ const clamped = computed(() => Math.min(Math.max(props.percentage, 0), 100));
       }"
     />
     <p
-      v-if="theme.percentage"
+      v-if="settings.showPercentage"
       class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-semibold drop-shadow-light"
     >
       {{ Math.floor(clamped) }}%

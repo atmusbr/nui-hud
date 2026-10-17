@@ -1,8 +1,8 @@
 <script setup>
-import { useInfoStore } from "@stores/info";
+import { useHudPreview } from "@composables/useHudPreview";
 import RadioWaves from "@icons/RadioWaves.vue";
 
-const info = useInfoStore();
+const { info } = useHudPreview();
 </script>
 
 <template>

@@ -4,6 +4,7 @@ import fetchNui from "@utils/fetchNui";
 import useColors from "@utils/useColors";
 const { hexToRgb } = useColors;
 import { theme } from "@stores/theme";
+import { useCustomizationStore } from "@stores/customization";
 
 import InfoMode1 from "@components/Info/Mode1.vue";
 import InfoMode2 from "@components/Info/Mode2.vue";
@@ -11,6 +12,10 @@ import InfoMode3 from "@components/Info/Mode3.vue";
 import InfoMode4 from "@components/Info/Mode4.vue";
 import InfoMode5 from "@components/Info/Mode5.vue";
 import InfoMode6 from "@components/Info/Mode6.vue";
+import InfoMode7 from "@components/Info/Mode7.vue";
+import InfoMode8 from "@components/Info/Mode8.vue";
+import InfoMode9 from "@components/Info/Mode9.vue";
+import InfoMode10 from "@components/Info/Mode10.vue";
 import LocationMode1 from "@components/Location/Mode1.vue";
 import LocationMode2 from "@components/Location/Mode2.vue";
 import VehicleMode1 from "@components/Vehicle/Mode1.vue";
@@ -28,6 +33,8 @@ import StatusMode9 from "@components/Status/Mode9.vue";
 import StatusMode10 from "@components/Status/Mode10.vue";
 
 export const useSettingsStore = defineStore("settings", () => {
+  const custom = useCustomizationStore();
+  const showPercentage = computed(() => custom.showPercentage);
   const display = ref(false);
   const map = ref(false);
   const voiceState = ref(false);
@@ -63,6 +70,14 @@ export const useSettingsStore = defineStore("settings", () => {
         return InfoMode5;
       case 6:
         return InfoMode6;
+      case 7:
+        return InfoMode7;
+      case 8:
+        return InfoMode8;
+      case 9:
+        return InfoMode9;
+      case 10:
+        return InfoMode10;
     }
   });
 
@@ -115,6 +130,7 @@ export const useSettingsStore = defineStore("settings", () => {
   });
 
   const closeMenu = () => {
+    if (custom.editing) { custom.finish(false); return; }
     fetchNui("CloseMenu");
     menu.value.display = false;
     menu.value.option = "";
@@ -126,6 +142,13 @@ export const useSettingsStore = defineStore("settings", () => {
   };
 
   return {
+    showPercentage,
+    resetStyles: () => {
+      modes.value = { info: 3, icon: "fill", status: 10, vehicle: 3, ...theme.value.modes };
+      for (const [key, value] of Object.entries(modes.value)) {
+        try { localStorage.setItem("hud-" + key + "-mode", String(value)); } catch {}
+      }
+    },
     display,
     map,
     voiceState,
