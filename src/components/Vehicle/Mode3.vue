@@ -6,6 +6,7 @@ import Nitro from "@icons/Nitro.vue";
 import Engine from "@icons/Engine.vue";
 import Doors from "@icons/Doors.vue";
 import Seatbelt from "@icons/Seatbelt.vue";
+import SevenSegment from "./SevenSegment.vue";
 
 const props = defineProps({ vehicle: {} });
 
@@ -66,10 +67,7 @@ const gear = computed(() =>
           >
             {{ gear || "N" }}
           </div>
-          <p class="w-[4.25rem] text-center text-4xl font-semibold tabular-nums whitespace-nowrap drop-shadow-light">
-            <span class="text-white/50">{{ pad }}</span>
-            <span>{{ displaySpeed }}</span>
-          </p>
+          <SevenSegment :value="`${pad}${displaySpeed}`" class="w-[4.25rem] text-4xl drop-shadow-light" />
           <div class="w-12 shrink-0">
             <p class="text-white/50 text-xs -mt-1.5 drop-shadow-light">KM/H</p>
             <div class="flex items-center gap-1">

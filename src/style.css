@@ -302,3 +302,59 @@ body {
     transform: translate3d(85px, 0, 0);
   }
 }
+
+.hud-tooltip {
+  position: relative;
+}
+.hud-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 10030;
+  left: 50%;
+  bottom: calc(100% + 0.45rem);
+  width: max-content;
+  max-width: 14rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.4rem;
+  background: rgb(8 8 14 / 0.94);
+  color: rgb(255 255 255 / 0.85);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 0.25rem);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.hud-tooltip:hover::after,
+.hud-tooltip:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.hud-tooltip-right::after {
+  left: auto;
+  right: 0;
+  transform: translateY(0.25rem);
+}
+.hud-tooltip-right:hover::after,
+.hud-tooltip-right:focus-visible::after {
+  transform: translateY(0);
+}
+.hud-tooltip-bottom::after {
+  top: calc(100% + 0.45rem);
+  bottom: auto;
+  transform: translate(-50%, -0.25rem);
+}
+.hud-tooltip-bottom:hover::after,
+.hud-tooltip-bottom:focus-visible::after {
+  transform: translate(-50%, 0);
+}
+.hud-tooltip-right.hud-tooltip-bottom::after {
+  transform: translateY(-0.25rem);
+}
+.hud-tooltip-right.hud-tooltip-bottom:hover::after,
+.hud-tooltip-right.hud-tooltip-bottom:focus-visible::after {
+  transform: translateY(0);
+}

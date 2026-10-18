@@ -23,7 +23,7 @@ const colorMap = Object.fromEntries(colorFields);
 const fieldsFor = keys => keys.map(key => [key, colorMap[key]]);
 </script>
 <template>
-  <div class="flex h-full flex-col overflow-y-auto pr-2 scrollbar-custom">
+  <div class="flex h-full flex-col overflow-x-hidden overflow-y-auto pr-2 scrollbar-custom">
     <p v-if="custom.storageError" role="alert" class="mb-4 text-sm text-red-300">{{ custom.storageError }}</p>
     <template v-if="section === 'adjustments'">
       <section class="mb-4 grid grid-cols-2 gap-2.5">
@@ -40,8 +40,8 @@ const fieldsFor = keys => keys.map(key => [key, colorMap[key]]);
               <p class="truncate text-[11px] text-white/40">Rotação no topo da tela</p>
             </div>
           </div>
-          <button type="button" :aria-pressed="custom.compass"
-            class="shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold"
+          <button type="button" data-tooltip="Alternar bússola" :aria-pressed="custom.compass"
+            class="hud-tooltip hud-tooltip-bottom shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold"
             :class="custom.compass ? 'bg-main text-mainText' : 'bg-white/10 text-white/60'"
             @click="custom.toggleCompass()">{{ custom.compass ? 'Ativada' : 'Desativada' }}</button>
         </div>
@@ -61,8 +61,8 @@ const fieldsFor = keys => keys.map(key => [key, colorMap[key]]);
               <p class="truncate text-[11px] text-white/40">Valores nos indicadores</p>
             </div>
           </div>
-          <button type="button" :aria-pressed="custom.showPercentage"
-            class="shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold"
+          <button type="button" data-tooltip="Mostrar ou ocultar porcentagens" :aria-pressed="custom.showPercentage"
+            class="hud-tooltip hud-tooltip-right hud-tooltip-bottom shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold"
             :class="custom.showPercentage ? 'bg-main text-mainText' : 'bg-white/10 text-white/60'"
             @click="custom.togglePercentage()">{{ custom.showPercentage ? 'Ativadas' : 'Desativadas' }}</button>
         </div>
@@ -84,7 +84,7 @@ const fieldsFor = keys => keys.map(key => [key, colorMap[key]]);
               elemento.</p>
           </div>
         </div>
-        <button type="button" class="shrink-0 rounded-md bg-main px-3 py-1.5 text-xs font-semibold text-mainText"
+        <button type="button" data-tooltip="Abrir editor de posições" class="hud-tooltip hud-tooltip-right shrink-0 rounded-md bg-main px-3 py-1.5 text-xs font-semibold text-mainText"
           @click="custom.begin()">Editar posições</button>
       </section>
       <div class="mb-2 flex items-end justify-between">
@@ -111,8 +111,8 @@ const fieldsFor = keys => keys.map(key => [key, colorMap[key]]);
                 <p class="truncate text-xs font-semibold leading-tight text-white/85">{{ label }}</p>
                 <p class="mt-0.5 text-[9px] uppercase tracking-wider text-white/40">{{ custom.colorHex(key) }}</p>
               </div>
-              <button type="button" :aria-label="`Restaurar ${label}`" :disabled="!custom.colors[key]"
-                class="flex size-6 shrink-0 items-center justify-center rounded-md text-xs text-white/30 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-25"
+              <button type="button" data-tooltip="Restaurar cor" :aria-label="`Restaurar ${label}`" :disabled="!custom.colors[key]"
+                class="hud-tooltip flex size-6 shrink-0 items-center justify-center rounded-md text-xs text-white/30 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-25"
                 @click="custom.resetColor(key)">↺</button>
             </div>
           </div>
@@ -133,7 +133,7 @@ const fieldsFor = keys => keys.map(key => [key, colorMap[key]]);
             <p class="mt-1 truncate text-[11px] text-white/45">Voltar aos padrões de estilos, cores e posições.</p>
           </div>
         </div>
-        <button type="button" class="shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold"
+        <button type="button" data-tooltip="Restaurar estilos, cores e posições" class="hud-tooltip hud-tooltip-right shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold"
           :class="confirmReset ? 'bg-reject-background text-reject-letter' : 'bg-white/10 text-white/70 hover:bg-white/15 hover:text-white'"
           @click="reset">{{ confirmReset ? 'Confirmar' : 'Restaurar' }}</button>
       </section>
