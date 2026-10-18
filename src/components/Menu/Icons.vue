@@ -1,42 +1,38 @@
 <script setup>
 import { useSettingsStore } from "@stores/settings";
+import StaminaFill from "@icons/StaminaFill.vue";
 import HealthFill from "@icons/HealthFill.vue";
 import ArmorFill from "@icons/ArmorFill.vue";
 import HungerFill from "@icons/HungerFill.vue";
 import ThirstFill from "@icons/ThirstFill.vue";
 import StressFill from "@icons/StressFill.vue";
-import LuckFill from "@icons/LuckFill.vue";
-import DexterityFill from "@icons/DexterityFill.vue";
 import ReposeFill from "@icons/ReposeFill.vue";
+import StaminaLine from "@icons/StaminaLine.vue";
 import HealthLine from "@icons/HealthLine.vue";
 import ArmorLine from "@icons/ArmorLine.vue";
 import HungerLine from "@icons/HungerLine.vue";
 import ThirstLine from "@icons/ThirstLine.vue";
 import StressLine from "@icons/StressLine.vue";
-import LuckLine from "@icons/LuckLine.vue";
-import DexterityLine from "@icons/DexterityLine.vue";
 import ReposeLine from "@icons/ReposeLine.vue";
 
 const settings = useSettingsStore();
 
 const fill = [
+  StaminaFill,
   HealthFill,
   ArmorFill,
   HungerFill,
   ThirstFill,
   StressFill,
-  LuckFill,
-  DexterityFill,
   ReposeFill,
 ];
 const line = [
+  StaminaLine,
   HealthLine,
   ArmorLine,
   HungerLine,
   ThirstLine,
   StressLine,
-  LuckLine,
-  DexterityLine,
   ReposeLine,
 ];
 const fillRow = [...fill, ...fill, ...fill].slice(0, 20);

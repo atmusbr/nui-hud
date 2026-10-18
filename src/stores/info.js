@@ -9,8 +9,6 @@ export const useInfoStore = defineStore("info", () => {
   const thirst = ref(0);
   const oxygen = ref({ display: false, value: 0 });
   const stress = ref(0);
-  const luck = ref(0);
-  const dexterity = ref(0);
   const repose = ref([0, 0]);
   const voice = ref({ distance: "NORMAL", isTalking: false });
   const radio = ref(null);
@@ -37,12 +35,6 @@ export const useInfoStore = defineStore("info", () => {
         )
       : 0,
   );
-  const luckPercentage = computed(() =>
-    Math.min(Math.max(luck.value * (100 / 3600), 0), 100),
-  );
-  const dexterityPercentage = computed(() =>
-    Math.min(Math.max(dexterity.value * (100 / 3600), 0), 100),
-  );
   const reposePercentage = computed(() =>
     repose.value.length > 0 && repose.value[0] > 0
       ? Math.min(Math.max((repose.value[0] / repose.value[1]) * 100, 0), 100)
@@ -57,8 +49,6 @@ export const useInfoStore = defineStore("info", () => {
     thirst,
     oxygen,
     stress,
-    luck,
-    dexterity,
     repose,
     voice,
     radio,
@@ -72,8 +62,6 @@ export const useInfoStore = defineStore("info", () => {
     weapon,
     location,
     wantedLevel,
-    luckPercentage,
-    dexterityPercentage,
     reposePercentage,
   };
 });

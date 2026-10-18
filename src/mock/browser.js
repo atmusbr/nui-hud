@@ -104,8 +104,6 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     thirst: (v) => send("Thirst", v),
     oxygen: (v) => send("Oxygen", typeof v === "number" ? v : null),
     stress: (v) => send("Stress", v),
-    luck: (v) => send("Luck", v),
-    dexterity: (v) => send("Dexterity", v),
     repose: (h, m) => send("Repose", [h, m]),
     road: (v) => send("Road", v),
     crossing: (v) => send("Crossing", v),
@@ -184,8 +182,6 @@ if (import.meta.env.DEV && isEnvBrowser()) {
       send("Stamina", 100);
       send("Oxygen", null);
       send("Stress", 0);
-      send("Luck", 0);
-      send("Dexterity", 0);
       send("Repose", [0, 0]);
       send("Weapons", null);
       send("Shortcuts", null);
@@ -247,8 +243,6 @@ if (import.meta.env.DEV && isEnvBrowser()) {
     send("Hunger", 75);
     send("Thirst", 50);
     send("Stress", 15);
-    send("Luck", 40);
-    send("Dexterity", 70);
     send("Repose", [6, 30]);
     send("Road", "Rua Principal");
     send("Crossing", "Av. Central");

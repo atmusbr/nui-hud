@@ -12,6 +12,8 @@ import StatusMode7 from "@components/Status/Mode7.vue";
 import StatusMode8 from "@components/Status/Mode8.vue";
 import StatusMode9 from "@components/Status/Mode9.vue";
 import StatusMode10 from "@components/Status/Mode10.vue";
+import StaminaFill from "@icons/StaminaFill.vue";
+import StaminaLine from "@icons/StaminaLine.vue";
 import HealthFill from "@icons/HealthFill.vue";
 import HealthLine from "@icons/HealthLine.vue";
 import ArmorFill from "@icons/ArmorFill.vue";
@@ -22,10 +24,6 @@ import ThirstFill from "@icons/ThirstFill.vue";
 import ThirstLine from "@icons/ThirstLine.vue";
 import StressFill from "@icons/StressFill.vue";
 import StressLine from "@icons/StressLine.vue";
-import LuckFill from "@icons/LuckFill.vue";
-import LuckLine from "@icons/LuckLine.vue";
-import DexterityFill from "@icons/DexterityFill.vue";
-import DexterityLine from "@icons/DexterityLine.vue";
 import ReposeFill from "@icons/ReposeFill.vue";
 import ReposeLine from "@icons/ReposeLine.vue";
 
@@ -45,13 +43,12 @@ const modeComponents = [
 ];
 
 const iconMap = {
+  Stamina: { fill: StaminaFill, line: StaminaLine },
   Health: { fill: HealthFill, line: HealthLine },
   Armor: { fill: ArmorFill, line: ArmorLine },
   Hunger: { fill: HungerFill, line: HungerLine },
   Thirst: { fill: ThirstFill, line: ThirstLine },
   Stress: { fill: StressFill, line: StressLine },
-  Luck: { fill: LuckFill, line: LuckLine },
-  Dexterity: { fill: DexterityFill, line: DexterityLine },
   Repose: { fill: ReposeFill, line: ReposeLine },
 };
 
@@ -112,6 +109,12 @@ const select = (style) => {
       <div class="flex flex-wrap items-center justify-end gap-4">
         <component
           :is="mode.component"
+          :icon="icon('Stamina')"
+          color="stamina"
+          :percentage="50"
+        />
+        <component
+          :is="mode.component"
           :icon="icon('Health')"
           color="health"
           :percentage="50"
@@ -138,18 +141,6 @@ const select = (style) => {
           :is="mode.component"
           :icon="icon('Stress')"
           color="stress"
-          :percentage="50"
-        />
-        <component
-          :is="mode.component"
-          :icon="icon('Luck')"
-          color="luck"
-          :percentage="50"
-        />
-        <component
-          :is="mode.component"
-          :icon="icon('Dexterity')"
-          color="dexterity"
           :percentage="50"
         />
         <component

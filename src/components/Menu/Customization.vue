@@ -15,7 +15,7 @@ function reset() {
   confirmReset.value = false;
 }
 const colorGroups = [
-  { label: "Status", keys: ["health", "armor", "stamina", "hunger", "thirst", "oxygen", "stress", "luck", "dexterity", "repose"] },
+  { label: "Status", keys: ["stamina", "health", "armor", "hunger", "thirst", "oxygen", "stress", "repose"] },
   { label: "Veículo", keys: ["fuel", "nitro", "rpm", "engine", "pointer"] },
   { label: "Interface", keys: ["icons", "progress-background", "progress-circle", "progress-letter"] },
 ];

@@ -10,7 +10,7 @@ import { toasts } from "@stores/notifications";
 const sampleInfo = {
   health: 85, armor: 60, stamina: 45, hunger: 75, thirst: 50,
   oxygen: { display: true, value: 80 }, stress: 25,
-  luckPercentage: 60, dexterityPercentage: 70, reposePercentage: 40,
+  reposePercentage: 40,
   voice: { distance: "NORMAL", isTalking: false }, radio: "190",
   radioList: [{ Source: "preview-1", Name: "Oficial Silva" }, { Source: "preview-2", Name: "Oficial Souza" }],
   clock: [14, 25], id: 1234, players: 64, gemstone: 5,

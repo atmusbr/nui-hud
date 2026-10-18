@@ -2,6 +2,8 @@
 import { useHudPreview } from "@composables/useHudPreview";
 import { useSettingsStore } from "@stores/settings";
 import { useCustomizationStore } from "@stores/customization";
+import StaminaFill from "@icons/StaminaFill.vue";
+import StaminaLine from "@icons/StaminaLine.vue";
 import HealthFill from "@icons/HealthFill.vue";
 import HealthLine from "@icons/HealthLine.vue";
 import ArmorFill from "@icons/ArmorFill.vue";
@@ -14,29 +16,22 @@ import OxygenFill from "@icons/OxygenFill.vue";
 import OxygenLine from "@icons/OxygenLine.vue";
 import StressFill from "@icons/StressFill.vue";
 import StressLine from "@icons/StressLine.vue";
-import LuckFill from "@icons/LuckFill.vue";
-import LuckLine from "@icons/LuckLine.vue";
-import DexterityFill from "@icons/DexterityFill.vue";
-import DexterityLine from "@icons/DexterityLine.vue";
 import ReposeFill from "@icons/ReposeFill.vue";
 import ReposeLine from "@icons/ReposeLine.vue";
-import Stamina from "@icons/Stamina.vue";
 
 const { info } = useHudPreview();
 const settings = useSettingsStore();
 const custom = useCustomizationStore();
 
 const icons = {
+  Stamina: { fill: StaminaFill, line: StaminaLine },
   Health: { fill: HealthFill, line: HealthLine },
   Armor: { fill: ArmorFill, line: ArmorLine },
   Hunger: { fill: HungerFill, line: HungerLine },
   Thirst: { fill: ThirstFill, line: ThirstLine },
   Oxygen: { fill: OxygenFill, line: OxygenLine },
   Stress: { fill: StressFill, line: StressLine },
-  Luck: { fill: LuckFill, line: LuckLine },
-  Dexterity: { fill: DexterityFill, line: DexterityLine },
   Repose: { fill: ReposeFill, line: ReposeLine },
-  Stamina: { fill: Stamina, line: Stamina },
 };
 
 const icon = (name) =>
@@ -94,20 +89,6 @@ const icon = (name) =>
       :icon="icon('Stress')"
       color="stress"
       :percentage="info.stress"
-    />
-    <component
-      v-if="info.luckPercentage > 0"
-      :is="settings.status"
-      :icon="icon('Luck')"
-      color="luck"
-      :percentage="info.luckPercentage"
-    />
-    <component
-      v-if="info.dexterityPercentage > 0"
-      :is="settings.status"
-      :icon="icon('Dexterity')"
-      color="dexterity"
-      :percentage="info.dexterityPercentage"
     />
     <component
       v-if="info.reposePercentage > 0"

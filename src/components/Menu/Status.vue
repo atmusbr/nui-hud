@@ -4,25 +4,23 @@ import StatusMode1 from "@components/Status/Mode1.vue";
 import StatusMode3 from "@components/Status/Mode3.vue";
 import StatusMode5 from "@components/Status/Mode5.vue";
 import StatusMode7 from "@components/Status/Mode7.vue";
+import StaminaFill from "@icons/StaminaFill.vue";
 import HealthFill from "@icons/HealthFill.vue";
 import ArmorFill from "@icons/ArmorFill.vue";
 import HungerFill from "@icons/HungerFill.vue";
 import ThirstFill from "@icons/ThirstFill.vue";
 import StressFill from "@icons/StressFill.vue";
-import LuckFill from "@icons/LuckFill.vue";
-import DexterityFill from "@icons/DexterityFill.vue";
 import ReposeFill from "@icons/ReposeFill.vue";
 
 const settings = useSettingsStore();
 
 const base = [
+  { icon: StaminaFill, color: "stamina" },
   { icon: HealthFill, color: "health" },
   { icon: ArmorFill, color: "armor" },
   { icon: HungerFill, color: "hunger" },
   { icon: ThirstFill, color: "thirst" },
   { icon: StressFill, color: "stress" },
-  { icon: LuckFill, color: "luck" },
-  { icon: DexterityFill, color: "dexterity" },
   { icon: ReposeFill, color: "repose" },
 ];
 const row = [...base, ...base];

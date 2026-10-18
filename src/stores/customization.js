@@ -6,8 +6,7 @@ import useColors from "@utils/useColors";
 export const colorFields = [
   ["health", "Vida"], ["armor", "Colete"], ["stamina", "Stamina"],
   ["hunger", "Fome"], ["thirst", "Sede"], ["oxygen", "Oxigênio"],
-  ["stress", "Estresse"], ["luck", "Sorte"], ["dexterity", "Destreza"],
-  ["repose", "Repouso"], ["icons", "Ícones"], ["fuel", "Combustível"],
+  ["stress", "Estresse"], ["repose", "Repouso"], ["icons", "Ícones"], ["fuel", "Combustível"],
   ["nitro", "Nitro"], ["rpm", "Conta-giros"], ["engine", "Motor"],
   ["pointer", "Ponteiro"], ["progress-background", "Fundo do progresso"],
   ["progress-circle", "Preenchimento do progresso"], ["progress-letter", "Texto do progresso"],

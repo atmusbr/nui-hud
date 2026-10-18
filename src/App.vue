@@ -49,8 +49,6 @@ useNuiEvent("Oxygen", (e) => {
     : (info.oxygen.display = false);
 });
 useNuiEvent("Stress", (e) => typeof e === "number" ? (info.stress = e) : null);
-useNuiEvent("Luck", (e) => (typeof e === "number" ? (info.luck = e) : null));
-useNuiEvent("Dexterity", (e) => typeof e === "number" ? (info.dexterity = e) : null);
 useNuiEvent("Repose", (e) => typeof e === "object" && e.length == 2 ? (info.repose = e) : null);
 useNuiEvent("Road", (e) => typeof e === "string" ? (info.location.top = e) : null);
 useNuiEvent("Crossing", (e) => typeof e === "string" ? (info.location.bottom = e) : null);
@@ -238,15 +236,13 @@ onMounted(() => {
     "hud-rpm": { rgb: true, default: "#FFFFFF" },
     "hud-fuel": { rgb: true, default: "#f94c54" },
     "hud-engine": { rgb: true, default: "#ff4c55" },
+    "hud-stamina": { rgb: true, default: "#ECD960" },
     "hud-health": { rgb: true, default: "#76B984" },
     "hud-armor": { rgb: true, default: "#A66FED" },
-    "hud-stamina": { rgb: true, default: "#ECD960" },
     "hud-hunger": { rgb: true, default: "#F4B266" },
     "hud-thirst": { rgb: true, default: "#7FC8F8" },
     "hud-oxygen": { rgb: true, default: "#38F8F8" },
     "hud-stress": { rgb: true, default: "#E287C9" },
-    "hud-luck": { rgb: true, default: "#F18A7C" },
-    "hud-dexterity": { rgb: true, default: "#E4E76E" },
     "hud-repose": { rgb: true, default: "#7FCCC7" },
     "hud-pointer": { rgb: true, default: "#ef4444" },
     "hud-progress-background": { rgb: true, default: "#FFFFFF" },

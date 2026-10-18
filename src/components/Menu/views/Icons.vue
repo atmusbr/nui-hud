@@ -2,6 +2,8 @@
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 import ChevronLeft from "@icons/ChevronLeft.vue";
+import StaminaFill from "@icons/StaminaFill.vue";
+import StaminaLine from "@icons/StaminaLine.vue";
 import HealthFill from "@icons/HealthFill.vue";
 import HealthLine from "@icons/HealthLine.vue";
 import ArmorFill from "@icons/ArmorFill.vue";
@@ -12,10 +14,6 @@ import ThirstFill from "@icons/ThirstFill.vue";
 import ThirstLine from "@icons/ThirstLine.vue";
 import StressFill from "@icons/StressFill.vue";
 import StressLine from "@icons/StressLine.vue";
-import LuckFill from "@icons/LuckFill.vue";
-import LuckLine from "@icons/LuckLine.vue";
-import DexterityFill from "@icons/DexterityFill.vue";
-import DexterityLine from "@icons/DexterityLine.vue";
 import ReposeFill from "@icons/ReposeFill.vue";
 import ReposeLine from "@icons/ReposeLine.vue";
 
@@ -24,13 +22,12 @@ const settings = useSettingsStore();
 const styles = ["fill", "line"];
 
 const iconMap = {
+  Stamina: { fill: StaminaFill, line: StaminaLine },
   Health: { fill: HealthFill, line: HealthLine },
   Armor: { fill: ArmorFill, line: ArmorLine },
   Hunger: { fill: HungerFill, line: HungerLine },
   Thirst: { fill: ThirstFill, line: ThirstLine },
   Stress: { fill: StressFill, line: StressLine },
-  Luck: { fill: LuckFill, line: LuckLine },
-  Dexterity: { fill: DexterityFill, line: DexterityLine },
   Repose: { fill: ReposeFill, line: ReposeLine },
 };
 
@@ -77,13 +74,12 @@ const select = (style) => {
         <p class="text-white/50">Clique para selecionar esse estilo</p>
       </div>
       <div class="flex items-center gap-6">
+        <component :is="iconMap.Stamina[style]" class="size-7" />
         <component :is="iconMap.Health[style]" class="size-7" />
         <component :is="iconMap.Armor[style]" class="size-7" />
         <component :is="iconMap.Hunger[style]" class="size-7" />
         <component :is="iconMap.Thirst[style]" class="size-7" />
         <component :is="iconMap.Stress[style]" class="size-7" />
-        <component :is="iconMap.Luck[style]" class="size-7" />
-        <component :is="iconMap.Dexterity[style]" class="size-7" />
         <component :is="iconMap.Repose[style]" class="size-7" />
       </div>
     </div>
