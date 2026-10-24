@@ -1,7 +1,7 @@
 import { isEnvBrowser } from "@utils/misc";
 
 if (import.meta.env.DEV && isEnvBrowser()) {
-  const THEME_URL = "https://cdn.atmus.dev.br/theme-creative.json";
+  const THEME_URL = "https://cdn.atmus.dev.br/theme.json";
   const BACKGROUND_URL = "https://cdn.atmus.dev.br/background.jpg";
   const FAVICON_URL = "https://cdn.atmus.dev.br/favicon.png";
 
